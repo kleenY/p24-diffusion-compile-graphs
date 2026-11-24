@@ -1,0 +1,26 @@
+% Table I (v8): execution modes.  Every number from results/S5/paper_v8/config_costs.csv, which was extracted
+% from results/S2/cost_table/merged/cost_table.csv and results/S2/breakeven/breakeven.csv (the files behind tab1_metrics.tex and
+% numbers.tex; 15 tab1 macros cross-checked).  Break-even counts exist in breakeven.csv only for G and CG.
+\begin{table}[t]
+\caption{Execution modes on the RTX~4090: latency $\ell$, speed-up, graph memory $\mu$, and compile time, first-request latency and break-even count $n^{*}$ (graph modes) from a warm disk cache / empty caches.}
+\label{tab:modes}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Mode & $\ell$ (ms) & Speed-up & Compile (s) & First req.\ (s) & $\mu$ (MiB) & $n^{*}$ (req.)\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{$512^2$, batch 1, no CFG; eager: 94.8~ms, first request 0.50~s}}\\
+% src: results/S5/paper_v8/config_costs.csv rows E/G/C/CG 512x512 B=1 cfg 0
+G  & 90.4 & 1.05 & -- & 0.69 / 0.69 & 1172 & 43 / 43\\
+C  & 75.6 & 1.25 & 6.7 / 41.3 & 7.22 / 41.7 & -- & --\\
+CG & 72.1 & 1.32 & 6.7 / 41.3 & 7.14 / 41.7 & 628 & 304 / 1826\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{$512^2$, batch 4, CFG; eager: 402.9~ms, first request 0.72~s}}\\
+% src: results/S5/paper_v8/config_costs.csv rows E/G/C/CG 512x512 B=4 cfg 1
+G  & 398.6 & 1.01 & -- & 1.40 / 1.40 & 4726 & 159 / 159\\
+C  & 347.2 & 1.16 & 7.4 / 41.5 & 8.04 / 42.2 & -- & --\\
+CG & 344.1 & 1.17 & 7.4 / 41.5 & 8.41 / 42.9 & 2280 & 138 / 718\\
+\bottomrule
+\end{tabular}
+\end{table}

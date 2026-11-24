@@ -1,0 +1,669 @@
+% refs_v8.bib (2026-12-07) = refs_v6.bib with format fixes (refs_v6_format_fixes.md: IEEE 'Accessed:' dates kept at the
+% original access date, tinylfu article number, foundry url dropped, patchedserve DOI in note) + refs_v8_candidates.bib
+% (22 entries verified 2026-12-07, notes in refs_v8_notes.md).  refs_v6.bib is left unchanged.
+
+% refs_checked_20261121.bib -- corrected copy of refs.bib (key names unchanged; drop-in replacement).
+% Checked online on 2026-11-20 (system date; arXiv API, Crossref, publisher pages, GitHub API, official docs).
+% Provenance/verification remarks are kept as % comments ONLY: IEEEtran prints every `note` field into the
+% reference list (the old refs.bib printed "[checked ...]", "UNVERIFIED", "dOI ..." into the PDF).
+% IEEEtran.bst has no `doi` field -> DOI is given in `note = {doi: ...}`; web pages use `url` + accessed date in `note`.
+% Online-page access date: all pages were fetched 2026-11-20; "Accessed: Nov. 20, 2026" is used (re-check and
+% change to the final submission date if you re-open them on 2026-11-21 or later).
+
+% ---------------------------------------------------------------- model and benchmark
+% arXiv API: id 2310.04378v1, cs.CV, 2023-10-06; authors/title match. No peer-reviewed venue found (not claimed).
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal = "1"
+}
+
+@misc{lcm,
+  author = {Luo, Simian and Tan, Yiqin and Huang, Longbo and Li, Jian and Zhao, Hang},
+  title = {Latent Consistency Models: Synthesizing High-Resolution Images with Few-Step Inference},
+  howpublished = {arXiv:2310.04378 [cs.CV]},
+  month = oct,
+  year = {2023}
+}
+
+% arXiv API: 2311.05556v1, cs.CV, 2023-11-09, comment "Technical Report"; authors/title match.
+@misc{lcmlora,
+  author = {Luo, Simian and Tan, Yiqin and Patil, Suraj and Gu, Daniel and von Platen, Patrick and Passos, Apolin{\'a}rio and Huang, Longbo and Li, Jian and Zhao, Hang},
+  title = {{LCM-LoRA}: A Universal {S}table-{D}iffusion Acceleration Module},
+  howpublished = {arXiv:2311.05556 [cs.CV]},
+  month = nov,
+  year = {2023}
+}
+
+% Crossref 10.1109/CVPR52688.2022.01042: title/authors/pages 10674-10685 match, issued 2022-06.
+@inproceedings{rombach2022,
+  author = {Rombach, Robin and Blattmann, Andreas and Lorenz, Dominik and Esser, Patrick and Ommer, Bj{\"o}rn},
+  title = {High-Resolution Image Synthesis with Latent Diffusion Models},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages = {10674--10685},
+  month = jun,
+  year = {2022}
+}
+
+% Crossref 10.18653/v1/2023.acl-long.51: title/authors/pages 893-911 match. Dataset licence CC0-1.0 confirmed on the
+% Hugging Face dataset card (cardData.license = cc0-1.0, 2026-11-20); licence is not printed in the reference.
+@inproceedings{diffusiondb,
+  author = {Wang, Zijie J. and Montoya, Evan and Munechika, David and Yang, Haoyang and Hoover, Benjamin and Chau, Duen Horng},
+  title = {{DiffusionDB}: A Large-scale Prompt Gallery Dataset for Text-to-Image Generative Models},
+  booktitle = {Proc. 61st Annu. Meeting Assoc. Comput. Linguistics (ACL)},
+  pages = {893--911},
+  year = {2023}
+}
+
+% Crossref 10.52202/075280-2270: NeurIPS 36, pp. 52132-52152; NeurIPS proceedings page title
+% "GenEval: An object-focused framework for evaluating text-to-image alignment" (Datasets and Benchmarks).
+@inproceedings{geneval,
+  author = {Ghosh, Dhruba and Hajishirzi, Hanna and Schmidt, Ludwig},
+  title = {{GenEval}: An Object-Focused Framework for Evaluating Text-to-Image Alignment},
+  booktitle = {Adv. Neural Inf. Process. Syst. (NeurIPS), Datasets and Benchmarks Track},
+  volume = {36},
+  pages = {52132--52152},
+  year = {2023},
+  note = {arXiv:2310.11513}
+}
+
+% ---------------------------------------------------------------- graphs, compilation, PyTorch
+% developer.nvidia.com/blog/cuda-graphs/: "Sep 05, 2019 By Alan Gray" (og:published_time 2019-09-05).
+@misc{gray2019,
+  author = {Gray, Alan},
+  title = {Getting Started with {CUDA} Graphs},
+  howpublished = {NVIDIA Technical Blog},
+  month = sep,
+  year = {2019},
+  url = {https://developer.nvidia.com/blog/cuda-graphs/},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% Crossref 10.1145/3620665.3640366: ASPLOS '24 Vol. 2, pp. 929-947, issued 2024-04-27; real list has 50 authors (first four kept + "others").
+@inproceedings{ansel2024,
+  author = {Ansel, Jason and Yang, Edward and He, Horace and Gimelshein, Natalia and others},
+  title = {{PyTorch 2}: Faster Machine Learning Through Dynamic {P}ython Bytecode Transformation and Graph Compilation},
+  booktitle = {Proc. 29th ACM Int. Conf. Archit. Support Program. Lang. Oper. Syst. (ASPLOS), Vol. 2},
+  pages = {929--947},
+  month = apr,
+  year = {2024}
+}
+
+% docs.pytorch.org 2.9 page "CUDAGraph Trees" (Created May 19, 2023; last updated Jul 30, 2025) -- text supports the cited sentence.
+@misc{pt_cgtrees,
+  author = {{PyTorch}},
+  title = {{CUDAGraph} Trees},
+  howpublished = {PyTorch 2.9 documentation},
+  url = {https://docs.pytorch.org/docs/2.9/torch.compiler_cudagraph_trees.html},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% 2.9 page lists "eager_on_recompile": "Run code eagerly when a recompile is necessary. If there is cached compiled code valid for the input, it will still be used."
+@misc{pt_stance,
+  author = {{PyTorch}},
+  title = {\texttt{torch.compiler.set\_stance}},
+  howpublished = {PyTorch 2.9 documentation},
+  url = {https://docs.pytorch.org/docs/2.9/generated/torch.compiler.set_stance.html},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% 2.9 page title is "AOTInductor: Ahead-Of-Time Compilation for Torch.Export-ed Models" (Created Jun 13, 2025; updated Aug 14, 2025); prototype status.
+@misc{pt_aoti,
+  author = {{PyTorch}},
+  title = {{AOTInductor}: Ahead-of-Time Compilation for \texttt{torch.export}-ed Models},
+  howpublished = {PyTorch 2.9 documentation},
+  url = {https://docs.pytorch.org/docs/2.9/torch.compiler_aot_inductor.html},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% NeurIPS proceedings page: vol. 33, pp. 8343-8354. NOTE: not cited in main.tex (uncited entries are not printed by BibTeX).
+@inproceedings{nimble,
+  author = {Kwon, Woosuk and Yu, Gyeong-In and Jeong, Eunji and Chun, Byung-Gon},
+  title = {Nimble: Lightweight and Parallel {GPU} Task Scheduling for Deep Learning},
+  booktitle = {Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume = {33},
+  pages = {8343--8354},
+  year = {2020},
+  note = {arXiv:2012.02732}
+}
+
+% GitHub API 2026-11-20: title "[inductor] found_by_coordesc is lost when a compile worker's autotune-cache hit is unpickled, so coordinate descent re-runs";
+% author (GitHub login) zohaibm-amd; created 2026-11-02; state open, last update 2026-11-03; a commenter (asugranyes) says they are working on a fix.
+@misc{pt_issue,
+  author = {{zohaibm-amd}},
+  title = {{[inductor]} \texttt{found\_by\_coordesc} is lost when a compile worker's autotune-cache hit is unpickled, so coordinate descent re-runs},
+  howpublished = {GitHub issue pytorch/pytorch\#203030},
+  month = nov,
+  year = {2026},
+  url = {https://github.com/pytorch/pytorch/issues/203030},
+  note = {opened Nov. 2, 2026, still open on Nov. 20, 2026. {A}ccessed: Nov. 20, 2026}
+}
+
+% GitHub API 2026-11-20: title "[inductor] Honor cached coordinate descent winners after the autotuner is pickled (#205301)" (the original title, not a paraphrase);
+% author (login) Sidharth123-cpu; created 2026-11-17; state open, merged = false, updated 2026-11-20. Body: cache hits (local/remote/MegaCache) re-run
+% coordinate descent because triton.Config.__setstate__ drops the flag when unpickled/deep-copied (compile-worker path AND FX-graph-cache bundle path).
+@misc{pt_pr,
+  author = {{Sidharth123-cpu (GitHub user)}},
+  title = {{[inductor]} Honor cached coordinate descent winners after the autotuner is pickled},
+  howpublished = {GitHub pull request pytorch/pytorch\#205301},
+  month = nov,
+  year = {2026},
+  url = {https://github.com/pytorch/pytorch/pull/205301},
+  note = {opened Nov. 17, 2026, unmerged on Nov. 20, 2026. {A}ccessed: Nov. 20, 2026}
+}
+
+% arXiv abs page 2503.19779v3 (submitted 25 Mar 2025, v3 22 Dec 2025), cs.LG; title/authors match. No journal ref / venue given on arXiv;
+% publication venue NOT found -> unverified. Cited claims (per-graph profiling-based selective deployment; compilation "one-time cost ... easily covered") confirmed in v3 HTML.
+@misc{pygraph,
+  author = {Ghosh, Abhishek and Nayak, Ajay and Panwar, Ashish and Basu, Arkaprava},
+  title = {{PyGraph}: Robust Compiler Support for {CUDA} Graphs in {PyTorch}},
+  howpublished = {arXiv:2503.19779 [cs.LG], v3},
+  month = dec,
+  year = {2025}
+}
+
+% ---------------------------------------------------------------- serving systems
+% docs.vllm.ai/en/latest/design/cuda_graphs/ ("latest developer preview docs"; content changes between versions).
+@misc{vllm_cg,
+  author = {{vLLM project}},
+  title = {{CUDA} Graphs},
+  howpublished = {vLLM documentation (design)},
+  url = {https://docs.vllm.ai/en/latest/design/cuda_graphs/},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% The old URL redirects (HTTP) to https://docs.sglang.io/docs/advanced_features/server_arguments ; new canonical URL used.
+@misc{sglang_args,
+  author = {{SGLang project}},
+  title = {Server Arguments},
+  howpublished = {SGLang documentation},
+  url = {https://docs.sglang.io/docs/advanced_features/server_arguments},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% Page title "Working with Dynamic Shapes"; optimization profiles are specified at build time.
+@misc{trt_dyn,
+  author = {{NVIDIA}},
+  title = {Working with Dynamic Shapes},
+  howpublished = {NVIDIA TensorRT documentation},
+  url = {https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/work-with-dynamic-shapes.html},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% ---------------------------------------------------------------- diffusion inference and serving
+% Official citation from the repository README / CITATION.cff (fetched 2026-12-08); 13 authors -> first author et al.
+@misc{diffusers,
+  author = {Patrick von Platen and others},
+  title = {Diffusers: State-of-the-art diffusion models},
+  year = {2022},
+  howpublished = {GitHub repository; version 0.35.2 used},
+  url = {https://github.com/huggingface/diffusers},
+  note = {{A}ccessed: Dec. 8, 2026}
+}
+
+@misc{hf_fp16,
+  author = {{Hugging Face}},
+  title = {Accelerate inference},
+  howpublished = {{Diffusers} documentation},
+  url = {https://huggingface.co/docs/diffusers/optimization/fp16},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% Current page title is "Reduce memory usage" (old bib title "Memory optimization" is wrong). The page mentions torch.compile only once, in passing.
+@misc{hf_memory,
+  author = {{Hugging Face}},
+  title = {Reduce memory usage},
+  howpublished = {{Diffusers} documentation},
+  url = {https://huggingface.co/docs/diffusers/optimization/memory},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% pytorch.org blog: "By Sayak Paul (Hugging Face), Animesh Jain (Meta), Benjamin Bossan (Hugging Face), July 17, 2025". The post does not mention CUDA Graphs.
+@misc{pt_blog,
+  author = {Paul, Sayak and Jain, Animesh and Bossan, Benjamin},
+  title = {\texttt{torch.compile} and {Diffusers}: A Hands-On Guide to Peak Performance},
+  howpublished = {PyTorch Blog},
+  month = jul,
+  year = {2025},
+  url = {https://pytorch.org/blog/torch-compile-and-diffusers-a-hands-on-guide-to-peak-performance/},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% GitHub API: chengzeyi/stable-fast, MIT, last push 2025-03-27, not archived; README: "CUDA Graph ... This implemention also supports dynamic shape." (line 75).
+@misc{stablefast,
+  author = {{stable-fast developers}},
+  title = {stable-fast},
+  howpublished = {GitHub repository chengzeyi/stable-fast},
+  url = {https://github.com/chengzeyi/stable-fast},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% GitHub API: siliconflow/onediff, Apache-2.0, last push 2025-12-04 (main HEAD 98898c4). The multi-resolution example
+% onediff_diffusers_extensions/examples/text_to_image_sdxl.py WAS read: default options {"mode": "max-autotune:cudagraphs", "dynamic": true},
+% comment "The nexfort backend encounters an exception when dynamically switching resolution to 960x720" -> the old UNVERIFIED flag can be dropped.
+@misc{onediff,
+  author = {{SiliconFlow}},
+  title = {{OneDiff}},
+  howpublished = {GitHub repository siliconflow/onediff},
+  url = {https://github.com/siliconflow/onediff},
+  note = {{A}ccessed: Nov. 20, 2026}
+}
+
+% arXiv API: 2602.10940v1, cs.CV, 2026-02-11, single author Guandong Li; title matches.
+@misc{fastusp,
+  author = {Li, Guandong},
+  title = {{FastUSP}: A Multi-Level Collaborative Acceleration Framework for Distributed Diffusion Model Inference},
+  howpublished = {arXiv:2602.10940 [cs.CV]},
+  month = feb,
+  year = {2026}
+}
+
+% arXiv API: 2610.23047, cs.DC, v1 2026-10-16, v3 2026-11-05; authors/title match.
+@misc{difflet,
+  author = {Ma, Bin and Yu, Min and Kodamalla, Vijay and Liu, Johnny and Li, Da and Li, Dong},
+  title = {{DIFFLET}: A Fast Inference Engine for Diffusion Transformer Models on {AWS} {Trainium}},
+  howpublished = {arXiv:2610.23047 [cs.DC], v3},
+  month = oct,
+  year = {2026}
+}
+
+% USENIX page (BibTeX + citation_* meta): NSDI '24, Santa Clara, CA, April 2024, pp. 1173-1189, six authors; the NSDI title contains "Text-to-Image"
+% (the arXiv v1 title does not). Content check: LCBFU eviction score f_i * K_i, caches intermediate noise states -> matches the sentence in main.tex.
+@inproceedings{nirvana,
+  author = {Agarwal, Shubham and Mitra, Subrata and Chakraborty, Sarthak and Karanam, Srikrishna and Mukherjee, Koyel and Saini, Shiv Kumar},
+  title = {Approximate Caching for Efficiently Serving Text-to-Image Diffusion Models},
+  booktitle = {Proc. 21st USENIX Symp. Netw. Syst. Des. Implement. (NSDI)},
+  address = {Santa Clara, CA, USA},
+  pages = {1173--1189},
+  month = apr,
+  year = {2024},
+  note = {arXiv:2312.04429}
+}
+
+% ---------------------------------------------------------------- online decisions and caching
+% Crossref 10.1007/BF01762111: Algorithmica 3(1-4):79-119, issued 1988-11.
+@article{karlin1988,
+  author = {Karlin, Anna R. and Manasse, Mark S. and Rudolph, Larry and Sleator, Daniel D.},
+  title = {Competitive snoopy caching},
+  journal = {Algorithmica},
+  volume = {3},
+  number = {1--4},
+  pages = {79--119},
+  month = nov,
+  year = {1988}
+}
+
+% LIPIcs/DROPS page 10.4230/LIPIcs.STACS.2008.1331: STACS 2008 (25th), pp. 503-514 (arXiv:0802.2832 is the same paper). Journal version:
+% SIAM J. Discrete Math. 26(2012) 718-736, doi 10.1137/100794018 (title there has a comma: "Rent, Lease, or Buy").
+@inproceedings{lotker2008,
+  author = {Lotker, Zvi and Patt-Shamir, Boaz and Rawitz, Dror},
+  title = {Rent, Lease or Buy: Randomized Algorithms for Multislope Ski Rental},
+  booktitle = {Proc. 25th Int. Symp. Theoretical Aspects of Computer Science (STACS)},
+  pages = {503--514},
+  year = {2008},
+  note = {arXiv:0802.2832}
+}
+
+% Crossref 10.1145/3149371: ACM Trans. Storage 13(4), art. 35 (pp. 1-31), issued 2017-11-17; authors Gil Einziger, Roy Friedman, Ben Manes.
+@article{tinylfu,
+  author = {Einziger, Gil and Friedman, Roy and Manes, Ben},
+  title = {{TinyLFU}: A Highly Efficient Cache Admission Policy},
+  journal = {ACM Trans. Storage},
+  volume = {13},
+  number = {4},
+  pages = {35:1--35:31},
+  month = nov,
+  year = {2017}
+}
+
+% USENIX USITS'97 page + reprint PDF: Pei Cao (U. Wisconsin-Madison), Sandy Irani (UC Irvine); "Monterey, California, December 1997".
+% The reprint PDF carries no original page numbers -> pages left out (unverified; commonly cited as 193-206, NOT confirmed).
+@inproceedings{gds1997,
+  author = {Cao, Pei and Irani, Sandy},
+  title = {Cost-Aware {WWW} Proxy Caching Algorithms},
+  booktitle = {Proc. USENIX Symp. Internet Technologies and Syst. (USITS)},
+  address = {Monterey, CA, USA},
+  month = dec,
+  year = {1997}
+}
+
+
+% arXiv API: 2501.09253, v1 2025-01-16, v2 2025-10-05, cs.DC; authors Desen Sun, Zepeng Zhao, Yuke Wang. No journal_ref;
+% 2026-12-07: Crossref 10.1145/3774934.3786420 verified (PPoPP 2026, pp. 522-536); renamed MixFusion. Title is all-caps "PATCHEDSERVE" in arXiv metadata, the PDF uses PatchedServe.
+@inproceedings{patchedserve,
+  author = {Sun, Desen and Zhao, Zepeng and Wang, Yuke},
+  title = {{MixFusion}: A Patch-Level Parallel Serving System for Mixed-Resolution Diffusion Models},
+  booktitle = {Proc. 31st ACM SIGPLAN Annu. Symp. on Princ. Pract. Parallel Program. (PPoPP)},
+  pages = {522--536},
+  year = {2026},
+  note = {preprint: {PatchedServe}, arXiv:2501.09253}
+}
+
+% arXiv API: 2604.06664, 2026-04-08, cs.DC/cs.LG; six authors match. No journal_ref (venue UNVERIFIED).
+@misc{foundry,
+  author = {Liu, Xueshen and Wu, Yongji and Yao, Yuncheng and Zhuo, Danyang and Stoica, Ion and Mao, Z. Morley},
+  title = {Foundry: Template-Based {CUDA} Graph Context Materialization for Fast {LLM} Serving Cold Start},
+  howpublished = {arXiv:2604.06664 [cs.DC]},
+  month = apr,
+  year = {2026}
+}
+
+% Crossref 10.1109/PDP66500.2025.00019: "2025 33rd Euromicro International Conference on Parallel, Distributed, and Network-Based Processing (PDP)",
+% pp. 70-77, issued 2025-03-12; authors Jonah Ekelund, Stefano Markidis, Ivy Peng. arXiv preprint: 2501.09398. Conference city not checked (omitted).
+@inproceedings{ekelund2025,
+  author = {Ekelund, Jonah and Markidis, Stefano and Peng, Ivy},
+  title = {Boosting Performance of Iterative Applications on {GPUs}: Kernel Batching with {CUDA} Graphs},
+  booktitle = {Proc. 33rd Euromicro Int. Conf. Parallel Distrib. Netw.-Based Process. (PDP)},
+  pages = {70--77},
+  month = mar,
+  year = {2025}
+}
+
+% CHANGED vs refs_v5: the paper is now a peer-reviewed MLSys 2025 paper (proceedings page citation_* meta: Proceedings of Machine Learning and Systems,
+% vol. 7, published 2025-05-12; authors Sohaib Ahmad, Qizheng Yang, Haoliang Wang, Ramesh K. Sitaraman, Hui Guan). Page numbers not given on the page -> omitted.
+@inproceedings{diffserve,
+  author = {Ahmad, Sohaib and Yang, Qizheng and Wang, Haoliang and Sitaraman, Ramesh K. and Guan, Hui},
+  title = {{DiffServe}: Efficiently Serving Text-to-Image Diffusion Models with Query-Aware Model Scaling},
+  booktitle = {Proc. Mach. Learn. Syst. (MLSys)},
+  volume = {7},
+  month = may,
+  year = {2025},
+  note = {arXiv:2411.15381}
+}
+
+% USENIX page citation_* meta: OSDI '20, pp. 443-462, seven authors (v5 had "Gujarati and others"). Month/location not on the page -> omitted.
+@inproceedings{clockwork,
+  author = {Gujarati, Arpan and Karimi, Reza and Alzayat, Safya and Hao, Wei and Kaufmann, Antoine and Vigfusson, Ymir and Mace, Jonathan},
+  title = {Serving {DNNs} like {Clockwork}: Performance Predictability from the Bottom Up},
+  booktitle = {Proc. 14th USENIX Symp. Oper. Syst. Des. Implement. (OSDI)},
+  pages = {443--462},
+  year = {2020}
+}
+
+% ---------------------------------------------------------------- official documentation (PyTorch 2.9, same version as the one we ran: torch 2.9.1+cu126)
+% Page "CUDA semantics", section "Optimizing memory usage with PYTORCH_CUDA_ALLOC_CONF": "expandable_segments (experimental, default: False)
+% ... create CUDA allocations that can later be expanded ... changing batch size"; the section id is optimizing-memory-usage-with-pytorch-cuda-alloc-conf.
+@misc{pt_alloc_conf,
+  author = {{PyTorch}},
+  title = {{CUDA} semantics: Optimizing memory usage with \texttt{PYTORCH\_CUDA\_ALLOC\_CONF}},
+  howpublished = {PyTorch 2.9 documentation},
+  url = {https://docs.pytorch.org/docs/2.9/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf},
+  note = {{A}ccessed: Nov. 22, 2026}
+}
+
+% Page text: "Set memory fraction for a process. The fraction is used to limit an caching allocator to allocated memory on a CUDA device ...
+% If trying to allocate more than the allowed value in a process, will raise an out of memory error in allocator." -> it bounds the CACHING ALLOCATOR, not the CUDA context.
+@misc{pt_memfrac,
+  author = {{PyTorch}},
+  title = {\texttt{torch.cuda.memory.set\_per\_process\_memory\_fraction}},
+  howpublished = {PyTorch 2.9 documentation},
+  url = {https://docs.pytorch.org/docs/2.9/generated/torch.cuda.memory.set_per_process_memory_fraction.html},
+  note = {{A}ccessed: Nov. 22, 2026}
+}
+
+% refs_v8_candidates.bib -- NEW entries only (append to refs_v6.bib -> refs_v8.bib); nothing in refs_v6.bib is changed here.
+% Verified 2026-12-07 (system date) against Crossref API, USENIX / NeurIPS / MLSys / PMLR / CVF proceedings pages (citation_* meta tags),
+% arXiv API and OpenAlex (abstracts). Per-entry evidence is in refs_v8_notes.md.
+% Keys follow the \cite{...} keys already used in main_v8.tex (arnold2000, bladedisc, clipper, deepcache, dietcode, distrifusion, grape,
+% infaas, karlin1994, lpips, purohit2018, sdturbo, serverlessllm, shen2021nimble, song2023cm, triton2019, tvm2018, vllm2023);
+% pytorch2019, medusa2025, argus2025, grace2026 are additional (not yet cited in main_v8.tex).
+% IEEEtran.bst 1.14 (the tectonic bundle copy) IGNORES the `doi` field (it only knows url, howpublished, note ...). Therefore every DOI is
+% given twice: `doi = {...}` (for tools) and `note = {doi: ...}` (the form that actually prints, same convention as refs_v6.bib).
+% If you prefer a clean list, delete either the doi field or the doi part of note -- do not keep both once a bst that prints doi is used.
+% Fields that could not be verified are LEFT OUT and listed in the comment above the entry as UNVERIFIED.
+
+% ---------------------------------------------------------------- compilers, dynamic shapes, graphs
+% USENIX page citation_*: OSDI 18, pp. 578-594, 12 authors (same list as arXiv:1802.04799v3). No DOI exists for the USENIX version.
+% UNVERIFIED (left out): conference city/month.
+@inproceedings{tvm2018,
+  author = {Chen, Tianqi and Moreau, Thierry and Jiang, Ziheng and Zheng, Lianmin and Yan, Eddie and Shen, Haichen and Cowan, Meghan and Wang, Leyuan and Hu, Yuwei and Ceze, Luis and Guestrin, Carlos and Krishnamurthy, Arvind},
+  title = {{TVM}: An Automated End-to-End Optimizing Compiler for Deep Learning},
+  booktitle = {Proc. 13th USENIX Symp. Oper. Syst. Des. Implement. (OSDI)},
+  pages = {578--594},
+  year = {2018},
+  note = {arXiv:1802.04799}
+}
+
+% Crossref 10.1145/3315508.3329973: MAPL '19 (3rd ACM SIGPLAN Int. Workshop on Machine Learning and Programming Languages), pp. 10-19, issued 2019-06-22.
+@inproceedings{triton2019,
+  author = {Tillet, Philippe and Kung, H. T. and Cox, David},
+  title = {{Triton}: An Intermediate Language and Compiler for Tiled Neural Network Computations},
+  booktitle = {Proc. 3rd ACM SIGPLAN Int. Workshop Mach. Learn. and Program. Lang. (MAPL)},
+  pages = {10--19},
+  month = jun,
+  year = {2019}
+}
+
+% NeurIPS proceedings page + its Bibtex file: vol. 32, 21 authors, NO page numbers given by the proceedings (UNVERIFIED, left out;
+% "8024-8035" is often cited but was not confirmed). arXiv:1912.01703 (comment "NeurIPS 2019").
+@inproceedings{pytorch2019,
+  author = {Paszke, Adam and Gross, Sam and Massa, Francisco and Lerer, Adam and Bradbury, James and Chanan, Gregory and Killeen, Trevor and Lin, Zeming and Gimelshein, Natalia and Antiga, Luca and Desmaison, Alban and K{\"o}pf, Andreas and Yang, Edward and DeVito, Zachary and Raison, Martin and Tejani, Alykhan and Chilamkurthy, Sasank and Steiner, Benoit and Fang, Lu and Bai, Junjie and Chintala, Soumith},
+  title = {{PyTorch}: An Imperative Style, High-Performance Deep Learning Library},
+  booktitle = {Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume = {32},
+  year = {2019},
+  note = {arXiv:1912.01703}
+}
+
+% MLSys proceedings page citation_* + Bibtex file: PMLSys vol. 3, pp. 208-222, published 2021-03-15; arXiv:2006.03031 journal_ref "MLSys 2021".
+% NOT the same paper as refs_v6 key `nimble` (Kwon et al., NeurIPS 2020).
+@inproceedings{shen2021nimble,
+  author = {Shen, Haichen and Roesch, Jared and Chen, Zhi and Chen, Wei and Wu, Yong and Li, Mu and Sharma, Vin and Tatlock, Zachary and Wang, Yida},
+  title = {Nimble: Efficiently Compiling Dynamic Neural Networks for Model Inference},
+  booktitle = {Proc. Mach. Learn. Syst. (MLSys)},
+  volume = {3},
+  pages = {208--222},
+  year = {2021},
+  note = {arXiv:2006.03031}
+}
+
+% MLSys proceedings page + Bibtex file: PMLSys vol. 4, pp. 848-863, published 2022-04-22; ten authors. No DOI and no arXiv id found.
+@inproceedings{dietcode,
+  author = {Zheng, Bojian and Jiang, Ziheng and Yu, Cody Hao and Shen, Haichen and Fromm, Joshua and Liu, Yizhi and Wang, Yida and Ceze, Luis and Chen, Tianqi and Pekhimenko, Gennady},
+  title = {{DietCode}: Automatic Optimization for Dynamic Tensor Programs},
+  booktitle = {Proc. Mach. Learn. Syst. (MLSys)},
+  volume = {4},
+  pages = {848--863},
+  year = {2022}
+}
+
+% Crossref 10.1145/3617327: Proc. ACM Manag. Data (PACMMOD) vol. 1, no. 3, pp. 1-29 (short container title "Proc. ACM Manag. Data"), issued 2023-11-13,
+% 13 authors. UNVERIFIED (left out): the ACM article number (Crossref has none; dl.acm.org returns 403). Not to be confused with
+% BladeDISC++ (arXiv:2412.16985, memory optimization) or DISC (EuroMLSys 2021, 10.1145/3437984.3458838).
+@article{bladedisc,
+  author = {Zheng, Zhen and Pan, Zaifeng and Wang, Dalin and Zhu, Kai and Zhao, Wenyi and Guo, Tianyou and Qiu, Xiafei and Sun, Minmin and Bai, Junjie and Zhang, Feng and Du, Xiaoyong and Zhai, Jidong and Lin, Wei},
+  title = {{BladeDISC}: Optimizing Dynamic Shape Machine Learning Workloads via Compiler Approach},
+  journal = {Proc. ACM Manag. Data},
+  volume = {1},
+  number = {3},
+  pages = {1--29},
+  month = nov,
+  year = {2023}
+}
+
+% Crossref 10.1145/3613424.3614248 (ACM metadata): MICRO 56 (56th Annual IEEE/ACM Int. Symp. on Microarchitecture), pp. 1364-1380, issued 2023-10-28, 7 authors.
+% TITLE VARIANT: ACM/Crossref title = "...Graphed Execution for Dynamic Deep Neural Networks on GPUs" (used here, as in the task text);
+% the authors' own poster/slides and OpenAlex's abstract wording use "...Graph-based Executions for Dynamic Deep Neural Networks on GPUs".
+% Check the final published PDF (IEEE Xplore 10411408) before submission.
+@inproceedings{grape,
+  author = {Zheng, Bojian and Yu, Cody Hao and Wang, Jie and Ding, Yaoyao and Liu, Yizhi and Wang, Yida and Pekhimenko, Gennady},
+  title = {Grape: Practical and Efficient Graphed Execution for Dynamic Deep Neural Networks on {GPUs}},
+  booktitle = {Proc. 56th Annu. IEEE/ACM Int. Symp. Microarchit. (MICRO)},
+  pages = {1364--1380},
+  month = oct,
+  year = {2023}
+}
+
+% ---------------------------------------------------------------- serving systems
+% Crossref 10.1145/3600006.3613165: SOSP '23 (29th Symp. on Operating Systems Principles), pp. 611-626, issued 2023-10-23, 9 authors (arXiv:2309.06180).
+@inproceedings{vllm2023,
+  author = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph and Zhang, Hao and Stoica, Ion},
+  title = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  booktitle = {Proc. 29th Symp. Operating Syst. Principles (SOSP)},
+  pages = {611--626},
+  month = oct,
+  year = {2023},
+  note = {arXiv:2309.06180}
+}
+
+% USENIX page citation_*: NSDI 17, pp. 613-627. The page spells the 5th author "Guilio"; arXiv:1612.03079 spells "Giulio" (used).
+% UNVERIFIED (left out): city/month. NB the old URL .../presentation/crankshaw returns 404; the working URL is under /technical-sessions/.
+@inproceedings{clipper,
+  author = {Crankshaw, Daniel and Wang, Xin and Zhou, Giulio and Franklin, Michael J. and Gonzalez, Joseph E. and Stoica, Ion},
+  title = {Clipper: A Low-Latency Online Prediction Serving System},
+  booktitle = {Proc. 14th USENIX Symp. Netw. Syst. Des. Implement. (NSDI)},
+  pages = {613--627},
+  year = {2017},
+  note = {arXiv:1612.03079}
+}
+
+% USENIX page citation_*: 2021 USENIX ATC, pp. 397-411. The ATC title is "INFaaS: Automated Model-less Inference Serving"
+% (the arXiv:1905.13348 title is different: "INFaaS: A Model-less and Managed Inference Serving System"); the ATC title is used.
+@inproceedings{infaas,
+  author = {Romero, Francisco and Li, Qian and Yadwadkar, Neeraja J. and Kozyrakis, Christos},
+  title = {{INFaaS}: Automated Model-less Inference Serving},
+  booktitle = {Proc. USENIX Annu. Tech. Conf. (USENIX ATC)},
+  pages = {397--411},
+  year = {2021}
+}
+
+% USENIX page citation_*: OSDI 24, pp. 135-153, seven authors (arXiv:2401.14351).
+@inproceedings{serverlessllm,
+  author = {Fu, Yao and Xue, Leyang and Huang, Yeqi and Brabete, Andrei-Octavian and Ustiugov, Dmitrii and Patel, Yuvraj and Mai, Luo},
+  title = {{ServerlessLLM}: Low-Latency Serverless Inference for Large Language Models},
+  booktitle = {Proc. 18th USENIX Symp. Oper. Syst. Des. Implement. (OSDI)},
+  pages = {135--153},
+  year = {2024},
+  note = {arXiv:2401.14351}
+}
+
+% ---------------------------------------------------------------- online decisions
+% Crossref 10.1145/353171.353175: OOPSLA 2000 proceedings (15th ACM SIGPLAN Conf. on OO Programming, Systems, Languages, and Applications), pp. 47-65, 2000-10.
+% The same paper also has a SIGPLAN Notices 35(10) record: 10.1145/354222.353175 (one search result lists only that DOI -- both are real).
+@inproceedings{arnold2000,
+  author = {Arnold, Matthew and Fink, Stephen and Grove, David and Hind, Michael and Sweeney, Peter F.},
+  title = {Adaptive Optimization in the {Jalape{\~n}o} {JVM}},
+  booktitle = {Proc. 15th ACM SIGPLAN Conf. Object-Oriented Program., Syst., Lang., and Appl. (OOPSLA)},
+  pages = {47--65},
+  month = oct,
+  year = {2000}
+}
+
+% Crossref 10.1007/BF01189993: Algorithmica 11(6), pp. 542-571, issued 1994-06.
+@article{karlin1994,
+  author = {Karlin, Anna R. and Manasse, Mark S. and McGeoch, Lyle A. and Owicki, Susan},
+  title = {Competitive Randomized Algorithms for Nonuniform Problems},
+  journal = {Algorithmica},
+  volume = {11},
+  number = {6},
+  pages = {542--571},
+  month = jun,
+  year = {1994}
+}
+
+% NeurIPS proceedings page + Bibtex file: vol. 31, three authors, no page numbers given (UNVERIFIED, left out).
+@inproceedings{purohit2018,
+  author = {Purohit, Manish and Svitkina, Zoya and Kumar, Ravi},
+  title = {Improving Online Algorithms via {ML} Predictions},
+  booktitle = {Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume = {31},
+  year = {2018}
+}
+
+% ---------------------------------------------------------------- diffusion inference, distillation, metric
+% Crossref 10.1109/CVPR52733.2024.01492 + CVF open-access page: CVPR 2024, pp. 15762-15772, issued 2024-06-16. (arXiv:2312.00858)
+@inproceedings{deepcache,
+  author = {Ma, Xinyin and Fang, Gongfan and Wang, Xinchao},
+  title = {{DeepCache}: Accelerating Diffusion Models for Free},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages = {15762--15772},
+  month = jun,
+  year = {2024},
+  note = {arXiv:2312.00858}
+}
+
+% Crossref 10.1109/CVPR52733.2024.00686 + CVF page: CVPR 2024, pp. 7183-7193, nine authors (the arXiv v4 author list additionally has Ming-Yu Liu; the
+% CVPR version does not -- CVPR list used). CVPR 2024 Highlight (arXiv comment). arXiv:2402.19481.
+@inproceedings{distrifusion,
+  author = {Li, Muyang and Cai, Tianle and Cao, Jiaxin and Zhang, Qinsheng and Cai, Han and Bai, Junjie and Jia, Yangqing and Li, Kai and Han, Song},
+  title = {{DistriFusion}: Distributed Parallel Inference for High-Resolution Diffusion Models},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages = {7183--7193},
+  month = jun,
+  year = {2024},
+  note = {arXiv:2402.19481}
+}
+
+% ARCHIVAL VERSION = ECCV 2024 (Springer LNCS book chapter, Crossref 10.1007/978-3-031-73016-0_6, pp. 87-103, online 2024-10-26); arXiv:2311.17042 (v1 2023-11-28,
+% 4 authors, no journal_ref) is the preprint. UNVERIFIED (left out): LNCS volume number, publisher address. Key `sdturbo` is the key already used in main_v8.tex
+% (the SD-Turbo model itself is released with this method; the paper's own headline model is SDXL-Turbo -- check what the sentence needs).
+@inproceedings{sdturbo,
+  author = {Sauer, Axel and Lorenz, Dominik and Blattmann, Andreas and Rombach, Robin},
+  title = {Adversarial Diffusion Distillation},
+  booktitle = {Comput. Vis. -- ECCV 2024},
+  series = {Lecture Notes in Computer Science},
+  publisher = {Springer Nature Switzerland},
+  pages = {87--103},
+  month = oct,
+  year = {2024},
+  note = {arXiv:2311.17042}
+}
+
+% Crossref 10.1109/CVPR.2018.00068: CVPR 2018, pp. 586-595, issued 2018-06; arXiv:1801.03924 (comment "Accepted to CVPR 2018").
+@inproceedings{lpips,
+  author = {Zhang, Richard and Isola, Phillip and Efros, Alexei A. and Shechtman, Eli and Wang, Oliver},
+  title = {The Unreasonable Effectiveness of Deep Features as a Perceptual Metric},
+  booktitle = {Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+  pages = {586--595},
+  month = jun,
+  year = {2018},
+  note = {arXiv:1801.03924}
+}
+
+% PMLR page citation_*: ICML 2023, PMLR vol. 202, pp. 32211-32252, published 2023-07-03; arXiv:2303.01469 (comment "ICML 2023"). UNVERIFIED (left out): city.
+@inproceedings{song2023cm,
+  author = {Song, Yang and Dhariwal, Prafulla and Chen, Mark and Sutskever, Ilya},
+  title = {Consistency Models},
+  booktitle = {Proc. 40th Int. Conf. Mach. Learn. (ICML)},
+  series = {Proc. Mach. Learn. Res.},
+  volume = {202},
+  pages = {32211--32252},
+  year = {2023},
+  note = {arXiv:2303.01469}
+}
+
+% ================================================================ EXTRA WORKS (task part 2)
+% Crossref 10.1145/3669940.3707285: ASPLOS '25 (30th ACM Int. Conf. on Architectural Support for Programming Languages and Operating Systems, Vol. 1),
+% pp. 653-668, issued 2025-03-30, five authors; abstract from OpenAlex. Peer-reviewed counterpart of the "materialize CUDA graphs offline" idea
+% (refs_v6 `foundry` is a 2026 preprint that builds on it).
+@inproceedings{medusa2025,
+  author = {Zeng, Shaoxun and Xie, Minhui and Gao, Shiwei and Chen, Youmin and Lu, Youyou},
+  title = {{Medusa}: Accelerating Serverless {LLM} Inference with Materialization},
+  booktitle = {Proc. 30th ACM Int. Conf. Archit. Support Program. Lang. Oper. Syst. (ASPLOS), Vol. 1},
+  pages = {653--668},
+  month = mar,
+  year = {2025}
+}
+
+% Crossref 10.1145/3721462.3770765: Middleware '25 (26th Int. Middleware Conf., Nashville, TN), pp. 45-58, issued 2025-12-14, three authors; arXiv:2511.06724.
+@inproceedings{argus2025,
+  author = {Agarwal, Shubham and Mitra, Subrata and Iqbal, Saud},
+  title = {Argus: Quality-Aware High-Throughput Text-to-Image Inference Serving System},
+  booktitle = {Proc. 26th Int. Middleware Conf. (Middleware)},
+  pages = {45--58},
+  month = dec,
+  year = {2025},
+  note = {arXiv:2511.06724}
+}
+
+% USENIX OSDI '26 page citation_*: 20th OSDI, pp. 1927-1947, 2026, four authors (same authors and an IDENTICAL abstract as refs_v6 `pygraph`
+% = arXiv:2503.19779 "PyGraph"; the OSDI paper is evidently its renamed, peer-reviewed version -- the OSDI page itself does not say so).
+% Outside the 2021-2025 window of the task, but it resolves the open "PyGraph venue UNVERIFIED" item. UNVERIFIED (left out): month.
+@inproceedings{grace2026,
+  author = {Ghosh, Abhishek and Nayak, Ajay and Panwar, Ashish and Basu, Arkaprava},
+  title = {{GraCE}: Unlocking {CUDA} Graphs with Compiler Support for {ML} Workloads},
+  booktitle = {Proc. 20th USENIX Symp. Oper. Syst. Des. Implement. (OSDI)},
+  pages = {1927--1947},
+  year = {2026},
+  note = {preprint: PyGraph, arXiv:2503.19779}
+}

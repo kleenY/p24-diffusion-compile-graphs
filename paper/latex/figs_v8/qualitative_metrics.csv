@@ -1,0 +1,13 @@
+figure_row,tag,prompt_idx,sample_idx,seed,prompt,pair,reference,test,max_abs_diff,mean_abs_diff,psnr_db,identical_pixel_frac,identical_value_frac,lpips_alex
+1,single_object,10,1,202612021001,a photo of a microwave,E vs CG,E0,C1G1,15,0.2967,50.26,0.601,0.7737,0.000474
+1,single_object,10,1,202612021001,a photo of a microwave,E vs AOT,E0,AOT,16,0.3694,48.49,0.5728,0.7437,0.0007
+1,single_object,10,1,202612021001,a photo of a microwave,CG vs AOT,C1G1,AOT,3,0.1044,57.61,0.7784,0.8996,6.7e-05
+1,single_object,10,1,202612021001,a photo of a microwave,E vs CG (CFG 1.5),E0CFG,C1G1CFG,8,0.2259,53.95,0.5763,0.7883,0.000162
+2,colors,271,1,202612047101,a photo of a purple elephant,E vs CG,E0,C1G1,99,0.4461,47.35,0.4247,0.6793,0.000656
+2,colors,271,1,202612047101,a photo of a purple elephant,E vs AOT,E0,AOT,101,0.425,47.56,0.445,0.6926,0.000632
+2,colors,271,1,202612047101,a photo of a purple elephant,CG vs AOT,C1G1,AOT,10,0.1238,56.85,0.7255,0.8801,6e-05
+2,colors,271,1,202612047101,a photo of a purple elephant,E vs CG (CFG 1.5),E0CFG,C1G1CFG,126,0.803,39.91,0.3246,0.5946,0.002027
+3,two_object,109,3,202612030903,a photo of a pizza and a bench,E vs CG,E0,C1G1,38,0.6158,46.45,0.3137,0.5724,0.00132
+3,two_object,109,3,202612030903,a photo of a pizza and a bench,E vs AOT,E0,AOT,32,0.5696,46.89,0.3333,0.5958,0.001155
+3,two_object,109,3,202612030903,a photo of a pizza and a bench,CG vs AOT,C1G1,AOT,13,0.2335,53.34,0.584,0.7889,0.000199
+3,two_object,109,3,202612030903,a photo of a pizza and a bench,E vs CG (CFG 1.5),E0CFG,C1G1CFG,169,5.4096,27.51,0.0318,0.1655,0.056415

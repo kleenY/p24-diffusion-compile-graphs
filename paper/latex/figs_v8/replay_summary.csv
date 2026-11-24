@@ -1,0 +1,10 @@
+arm,panel,source,n_processes,mean_total_s,min_total_s,max_total_s,ratio_to_eager,final_minus_eager_s,max_above_eager_s,max_above_at_request,first_crossing_request,persistent_breakeven_request,n_sign_changes,verdict_ratio,ratio_minus_verdict
+Eager,(a) empty N=1000,x8/B0,3,213.171,213.136,213.215,1.0,0.0,0.0,1,,,0,,
+Compile-on-first-use,(a) empty N=1000,x8/B1,3,947.234,941.853,957.161,4.4436,734.064,750.221,540,,,0,4.4436,0.0
+Ours,(a) empty N=1000,x8/Ours,3,212.523,212.488,212.55,0.997,-0.648,0.144,12,211,,1,0.997,0.0
+Eager,(b) warm disk N=10000,x9/B0,3,2140.826,2140.334,2141.601,1.0,0.0,0.0,1,,,0,,
+Compile-on-first-use,(b) warm disk N=10000,x5/B1,3,1930.988,1926.428,1935.792,0.902,-209.838,120.231,239,3959,3959,1,0.902,0.0
+Ours,(b) warm disk N=10000,x5/Ours,3,2017.051,2005.807,2035.73,0.9422,-123.775,26.57,3356,660,5308,3,0.9422,0.0
+AOT-all,(b) warm disk N=10000,x9/B1-AOT,3,1809.22,1808.164,1810.677,0.8451,-331.606,3.816,45,2,287,2,0.8451,-0.0
+Compile-on-first-use (bridge),(b) warm disk N=10000,x9/B1_p3,1,1926.605,1926.605,1926.605,0.8999,-214.221,117.682,239,,,,0.8999,-0.0
+Ours (bridge),(b) warm disk N=10000,x9/Ours_p3,1,2002.285,2002.285,2002.285,0.9353,-138.541,21.331,3356,,,,0.9353,0.0

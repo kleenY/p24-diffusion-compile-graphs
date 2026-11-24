@@ -1,0 +1,37 @@
+% Table II (v8): comparison with baselines and ablations.  Every number from results/S5/paper_v8/main_comparison.csv
+% (simulated: results/S3/sim_eval, evaluation seeds 100-109, W2; AOT rows simulated in results/S4X/x3/eval_sim, seeds 140-149;
+% real: results/S4P/p5d/verdict/d123_verdict.json (disk 10^3), results/S4X/x5 + x9 verdicts (disk 10^4), results/S4X/x8/verdict (empty 10^3);
+% Ours at real disk 10^3 = mean of the three per-stream ratios, computed by the extraction script) and
+% results/S5/paper_v8/policy_ablation.csv (ablation seconds / B0 2111.18 s; macros NTabAbl*).  Peak memory in the caption:
+% results/S4X/x9 verdict (MiB): B0 12754, B1 9130, Ours 20540 (graph pool 6408), AOT 9902.
+\begin{table}[t]
+\caption{Service time relative to eager (B0) at $N$ requests per process, all per-process one-time costs charged (AOT: build excluded). Simulated: W2, 10 held-out seeds, initial simulator ($^{\dagger}$revised, seeds 140--149). Real: fresh streams, three processes per arm; disk $10^3$ averages W2, W3, W5 (AOT-K: W2, W5).}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Simulated (W2)} & \multicolumn{3}{c}{Real replays}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & \multicolumn{2}{c}{Disk} & Empty & \multicolumn{2}{c}{Disk} & Empty\\
+Method & $10^3$ & $10^4$ & $10^4$ & $10^3$ & $10^4$ & $10^3$\\
+\midrule
+% src: results/S5/paper_v8/main_comparison.csv (B6 0.93846, B7 0.93649 at disk 10^4 before rounding)
+Compile on first use (B1)   & 1.442 & 0.898 & 1.254 & --    & 0.902 & 4.444\\
+Dynamic shapes (B2)         & 1.201 & 0.944 & 1.004 & --    & --    & --\\
+Reduce-overhead (B3)        & 1.082 & 0.967 & 1.032 & --    & --    & --\\
+Capture on first use (B4)   & 0.998 & 0.994 & 0.994 & --    & --    & --\\
+LRU graph cache (B5)        & 0.997 & 1.340 & 1.491 & --    & --    & --\\
+Static buckets (B6)         & 1.073 & 0.938 & 1.024 & --    & --    & --\\
+Offline knapsack (B7)       & 0.997 & 0.936 & 0.991 & --    & --    & --\\
+Ours (online cache)         & 0.995 & 0.937 & 0.992 & 0.999 & 0.942 & 0.997\\
+\midrule
+AOT-all (32 packages)       & 0.886$^{\dagger}$ & 0.843$^{\dagger}$ & -- & 0.890 & 0.845 & --\\
+AOT-K ($K{=}15$)            & 0.889$^{\dagger}$ & 0.874$^{\dagger}$ & -- & 0.894 & -- & --\\
+\midrule
+% src: results/S5/paper_v8/policy_ablation.csv (W2; seconds / 2111.18)
+\multicolumn{7}{@{}l@{}}{\emph{Ablations of Ours} (simulated, disk, $10^4$; full 0.937): no prior 0.941;}\\
+\multicolumn{7}{@{}l@{}}{no C mode 0.947; $M{=}2.2$\,GiB 0.940; $\alpha{=}0.5$ 0.918; $\alpha{=}2$ 0.939.}\\
+\bottomrule
+\end{tabular}
+\end{table}
