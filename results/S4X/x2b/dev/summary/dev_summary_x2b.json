@@ -1,0 +1,407 @@
+{
+ "n_processes": 17,
+ "unparsed_labels": [],
+ "crashes": [],
+ "per_C": {
+  "16384": {
+   "C": 16384,
+   "delta": {
+    "n_procs": 5,
+    "steady_max": 1335.6000000000004,
+    "delta": 1464,
+    "x2rule_max": 1753.6000000000004,
+    "delta_x2rule": 1882
+   },
+   "cells": [
+    {
+     "C": 16384,
+     "stream": "W2",
+     "arm": "Ours",
+     "present": true,
+     "reasons": [],
+     "R1": true,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "passed": true,
+     "nvml_peak_mb": 13429.6,
+     "limit_mb": 17848,
+     "time_ratio": 0.9980957617209814,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_diff": 0,
+     "n_hashed": 300,
+     "num_ooms": 0,
+     "num_alloc_retries": 0,
+     "n_evict": 0,
+     "n_rerecord": 0,
+     "n_capture_failed": 0,
+     "n_denied": 0,
+     "alloc_conf": "garbage_collection_threshold:0.8,expandable_segments:True",
+     "uncap_nvml_peak_mb": 20335.6,
+     "acts": true
+    },
+    {
+     "C": 16384,
+     "stream": "W2",
+     "arm": "B4",
+     "present": true,
+     "reasons": [],
+     "R1": true,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "passed": true,
+     "nvml_peak_mb": 13789.6,
+     "limit_mb": 17848,
+     "time_ratio": 0.9972545964447421,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_diff": 0,
+     "n_hashed": 300,
+     "num_ooms": 0,
+     "num_alloc_retries": 0,
+     "n_evict": 0,
+     "n_rerecord": 0,
+     "n_capture_failed": 0,
+     "n_denied": 171,
+     "alloc_conf": "garbage_collection_threshold:0.8,expandable_segments:True",
+     "uncap_nvml_peak_mb": 21091.6,
+     "acts": true
+    },
+    {
+     "C": 16384,
+     "stream": "W5",
+     "arm": "Ours",
+     "present": true,
+     "reasons": [],
+     "R1": true,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "passed": true,
+     "nvml_peak_mb": 13321.6,
+     "limit_mb": 17848,
+     "time_ratio": 0.9990195888356014,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_diff": 0,
+     "n_hashed": 300,
+     "num_ooms": 0,
+     "num_alloc_retries": 0,
+     "n_evict": 0,
+     "n_rerecord": 0,
+     "n_capture_failed": 0,
+     "n_denied": 0,
+     "alloc_conf": "garbage_collection_threshold:0.8,expandable_segments:True",
+     "uncap_nvml_peak_mb": 20995.6,
+     "acts": true
+    },
+    {
+     "C": 16384,
+     "stream": "W5",
+     "arm": "B4",
+     "present": true,
+     "reasons": [],
+     "R1": true,
+     "R2": true,
+     "R3": true,
+     "R4": true,
+     "passed": true,
+     "nvml_peak_mb": 13131.6,
+     "limit_mb": 17848,
+     "time_ratio": 0.9986350616087404,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_diff": 0,
+     "n_hashed": 300,
+     "num_ooms": 0,
+     "num_alloc_retries": 0,
+     "n_evict": 0,
+     "n_rerecord": 0,
+     "n_capture_failed": 0,
+     "n_denied": 270,
+     "alloc_conf": "garbage_collection_threshold:0.8,expandable_segments:True",
+     "uncap_nvml_peak_mb": 21051.6,
+     "acts": true
+    }
+   ],
+   "smoke": {
+    "C": 16384,
+    "present": true,
+    "reasons": [],
+    "natural_rerecords": {
+     "W2": 0,
+     "W5": 0
+    },
+    "passed": true,
+    "n_evict": 2,
+    "n_rerecord": 1,
+    "rerecords": [
+     [
+      40,
+      "512x512_b1_cfg"
+     ]
+    ],
+    "n_replays": 49,
+    "n_hashed_replays": 49,
+    "replay_hash": {
+     "n_compared": 49,
+     "n_equal": 49,
+     "n_diff": 0,
+     "diff_head": []
+    },
+    "pair_hash": {
+     "n_common": 121,
+     "n_same_tier": 121,
+     "n_same_tier_equal": 121,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0
+    },
+    "num_ooms": 0,
+    "nvml_peak_mb": 10537.6
+   },
+   "passed": true,
+   "complete": true
+  },
+  "18432": {
+   "C": 18432,
+   "delta": {
+    "n_procs": 0,
+    "steady_max": null,
+    "delta": null,
+    "x2rule_max": null,
+    "delta_x2rule": null
+   },
+   "cells": [
+    {
+     "C": 18432,
+     "stream": "W2",
+     "arm": "Ours",
+     "present": false,
+     "reasons": [
+      "capped or uncapped reference process missing (not run / skipped)"
+     ],
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": false,
+     "passed": false
+    },
+    {
+     "C": 18432,
+     "stream": "W2",
+     "arm": "B4",
+     "present": false,
+     "reasons": [
+      "capped or uncapped reference process missing (not run / skipped)"
+     ],
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": false,
+     "passed": false
+    },
+    {
+     "C": 18432,
+     "stream": "W5",
+     "arm": "Ours",
+     "present": false,
+     "reasons": [
+      "capped or uncapped reference process missing (not run / skipped)"
+     ],
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": false,
+     "passed": false
+    },
+    {
+     "C": 18432,
+     "stream": "W5",
+     "arm": "B4",
+     "present": false,
+     "reasons": [
+      "capped or uncapped reference process missing (not run / skipped)"
+     ],
+     "R1": false,
+     "R2": false,
+     "R3": false,
+     "R4": false,
+     "passed": false
+    }
+   ],
+   "smoke": {
+    "C": 18432,
+    "present": false,
+    "reasons": [
+     "EV smoke capped or uncapped process missing"
+    ],
+    "natural_rerecords": {
+     "W2": null,
+     "W5": null
+    },
+    "passed": false
+   },
+   "passed": false,
+   "complete": false
+  }
+ },
+ "C_SEL": 16384,
+ "frozen_values_proposal": {
+  "C": 16384,
+  "delta": 1464,
+  "g": "0.8",
+  "margin": 0,
+  "B_pool": 6565.1,
+  "alloc_conf": "garbage_collection_threshold:0.8,expandable_segments:True"
+ },
+ "info": {
+  "attribution": [
+   {
+    "stream": "W2",
+    "arm": "Ours",
+    "uncap_peak_mb": 20335.6,
+    "uncapxe_peak_mb": 13429.6,
+    "uncapxe_torch_peak_res_mb": 12108.0,
+    "uncap_acts": true,
+    "uncapxe_touches": false,
+    "uncapxe_num_ooms": 0,
+    "uncapxe_status": "ok",
+    "uncapxe_vs_uncap_hash": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    }
+   },
+   {
+    "stream": "W2",
+    "arm": "B4",
+    "uncap_peak_mb": 21091.6,
+    "uncapxe_peak_mb": 13789.6,
+    "uncapxe_torch_peak_res_mb": 12454.0,
+    "uncap_acts": true,
+    "uncapxe_touches": false,
+    "uncapxe_num_ooms": 0,
+    "uncapxe_status": "ok",
+    "uncapxe_vs_uncap_hash": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    }
+   },
+   {
+    "stream": "W5",
+    "arm": "Ours",
+    "uncap_peak_mb": 20995.6,
+    "uncapxe_peak_mb": 13321.6,
+    "uncapxe_torch_peak_res_mb": 12108.0,
+    "uncap_acts": true,
+    "uncapxe_touches": false,
+    "uncapxe_num_ooms": 0,
+    "uncapxe_status": "ok",
+    "uncapxe_vs_uncap_hash": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    }
+   },
+   {
+    "stream": "W5",
+    "arm": "B4",
+    "uncap_peak_mb": 21051.6,
+    "uncapxe_peak_mb": 13131.6,
+    "uncapxe_torch_peak_res_mb": 12016.0,
+    "uncap_acts": true,
+    "uncapxe_touches": false,
+    "uncapxe_num_ooms": 0,
+    "uncapxe_status": "ok",
+    "uncapxe_vs_uncap_hash": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    }
+   }
+  ],
+  "enforcement": [
+   {
+    "label": "B4_enfC10240_W5_p0",
+    "C": 10240,
+    "status": "ok",
+    "crash_oom": false,
+    "rc": 0,
+    "nvml_peak_mb": 11099.6,
+    "torch_peak_res_mb": 9984.0,
+    "num_ooms": 56,
+    "num_alloc_retries": 93,
+    "n_capture_failed": 0,
+    "error": "",
+    "oom_events": {
+     "n": 56,
+     "first_call_no": 12,
+     "first_alloc_mb": 2306.0,
+     "call_nos": [
+      12
+     ]
+    },
+    "uncapxe_peak_mb": 13131.6,
+    "class": "WITHIN_C_NO_CRASH",
+    "hash_vs_uncapxe": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 298,
+     "n_same_tier_diff": 2,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    }
+   },
+   {
+    "label": "Ours_enfC10240_W2_p0",
+    "C": 10240,
+    "status": "ok",
+    "crash_oom": false,
+    "rc": 0,
+    "nvml_peak_mb": 11347.6,
+    "torch_peak_res_mb": 10026.0,
+    "num_ooms": 56,
+    "num_alloc_retries": 97,
+    "n_capture_failed": 0,
+    "error": "",
+    "oom_events": {
+     "n": 56,
+     "first_call_no": 124,
+     "first_alloc_mb": 2306.0,
+     "call_nos": [
+      124
+     ]
+    },
+    "uncapxe_peak_mb": 13429.6,
+    "class": "WITHIN_C_NO_CRASH",
+    "hash_vs_uncapxe": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 297,
+     "n_same_tier_diff": 3,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    }
+   }
+  ]
+ }
+}

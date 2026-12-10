@@ -1,0 +1,75 @@
+{
+  "time": "2026-11-21T00:26:38",
+  "time_epoch": 1795206398.4523084,
+  "host": "<node>",
+  "argv": [
+    "<HPC_PATH>",
+    "--table-csv",
+    "<HPC_PATH>",
+    "--addendum-csv",
+    "<HPC_PATH>",
+    "--fallback-csv",
+    "/tmp/1659475/p24x7c_t1/aot/fallback.csv",
+    "--stream-dir",
+    "<HPC_PATH>",
+    "--out-dir",
+    "<HPC_PATH>",
+    "--freeze"
+  ],
+  "role": "X7c frozen prediction: same predictor as predict_S4P_P5d.py, H200 world table (card sec 1 step 3)",
+  "policies": [
+    "B0",
+    "B1",
+    "B1-AOT"
+  ],
+  "streams": {
+    "N1000": "W2_N1000_seed130_B",
+    "N300": "W2_N300_seed101_B"
+  },
+  "table": {
+    "path": "<HPC_PATH>",
+    "sha16": "c0c1fc4ed728e8e0"
+  },
+  "addendum": {
+    "path": "<HPC_PATH>",
+    "sha16": "bfdc155858900e42"
+  },
+  "fallback": {
+    "path": "/tmp/1659475/p24x7c_t1/aot/fallback.csv",
+    "sha16": "4bf4643a550bb4af",
+    "shapes": [
+      "512x512_b3_nocfg"
+    ]
+  },
+  "traces_sha16": {
+    "W2_N1000_seed130_B": "03e9201e3bf223ca",
+    "W2_N300_seed101_B": "a3f2dbf96706c358"
+  },
+  "policy_params_sha16": "bb09408690eeb4bf",
+  "budget_default_mb": 6565.1,
+  "input_summary_sha16": "5f87cbaa46b12079",
+  "table_v1_policy_view": {
+    "path": "<HPC_PATH>",
+    "sha16": "aa691bbea98d15c6",
+    "addendum_sha16": "8302b0bf7a473d6d"
+  },
+  "out_sha16": "7668a4d019c03354",
+  "entry_script_sha16": "a703d37543d45e54",
+  "predict_P5d_sha16": "ece61e1f254345fd",
+  "aot_tables_sha16": "265b5a7ef9eb2ab6",
+  "s4p_p3_common_v2_sha16": "f1302487127736ea",
+  "s4p_p3_common_sha16": "7f72e95aca99ccb5",
+  "predict_S3_4_sha16": "c2b6a630642efa94",
+  "code_sha16": {
+    "policy/base.py": "0716509f6bf09dc4",
+    "policy/ours.py": "03f9ad80c392b842",
+    "policy/baselines.py": "35757377e4ecb559",
+    "policy/fixed.py": "9f175fde52e51249",
+    "policy/factory.py": "b3a9693b76f57da5",
+    "policy/costview.py": "d21ea0c0a3c6badc",
+    "sim/simulator.py": "f99de8b737d55997",
+    "sim/prior.py": "5eee108e125dbe26",
+    "sim/costs.py": "8027ed319ae23c1a",
+    "sim/addendum.py": "a672f67cde766ac2"
+  }
+}

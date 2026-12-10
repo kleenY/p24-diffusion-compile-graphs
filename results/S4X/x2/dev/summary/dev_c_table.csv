@@ -1,0 +1,7 @@
+C,arm,eligible,cell_passed,C_passed,budget_mb,uncapped_nvml_peak_mb,acts,nvml_peak_mb,limit_mb,peak_ok,crash_free,time_ratio,ratio_ok,n_capture_failed,n_denied,n_tier_changed_all,n_tier_changed_hashed,n_same_tier,n_same_tier_equal,n_same_tier_diff,m3_error,reasons
+14336,Ours,True,True,True,6565.1,20377.8,True,15583.8,16054,True,True,1.003158374323069,True,0,0,0,0,36,34,2,,
+14336,B4,True,True,True,6565.1,21133.8,True,15573.8,16054,True,True,1.005145856677625,True,0,171,0,0,36,32,4,,
+16384,Ours,True,True,True,6565.1,20377.8,True,17269.8,18102,True,True,1.0004886449066752,True,0,0,0,0,36,36,0,,
+16384,B4,True,True,True,6565.1,21133.8,True,17593.8,18102,True,True,1.000297713643614,True,0,171,0,0,36,36,0,,
+18432,Ours,True,True,True,6565.1,20377.8,True,17677.8,20150,True,True,1.0011591891601914,True,0,0,0,0,36,36,0,,
+18432,B4,True,True,True,6565.1,21133.8,True,17355.8,20150,True,True,1.0007821438422235,True,0,171,0,0,36,36,0,,

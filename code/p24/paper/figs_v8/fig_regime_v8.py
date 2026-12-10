@@ -41,8 +41,12 @@ def load(out_v2: Path = OUT_V2):
     return g, rp, ad
 
 
-def draw_panel(ax, g, rp, ad, cache: str, wl: str):
-    """Draw one panel in the same order as the original page-2 code; returns nothing (artists are read back by the check)."""
+def draw_panel(ax, g, rp, ad, cache: str, wl: str, dx=None):
+    """Draw one panel in the same order as the original page-2 code; returns nothing (artists are read back by the check).
+
+    dx: optional {method key: multiplicative x offset} applied to the real-replay markers only (open markers and stars), so that markers
+    of different methods at the same N do not hide each other on the log axis; the simulator lines are never shifted.  None = no shift."""
+    dx = dx or {}
     def series(world, policy):
         return g[(g.world == world) & (g.cache == cache) & (g.workload == wl) & (g.policy == policy) & (g.budget == "default")].sort_values("N")
 
@@ -62,7 +66,7 @@ def draw_panel(ax, g, rp, ad, cache: str, wl: str):
             q = pts[pts.num == num]
             if len(q):
                 k = KEY[num]
-                ax.scatter(q.N, q.ratio_measured, facecolors="none", edgecolors=sv.METHOD_COLOR[k], marker=sv.METHOD_MARKER[k], s=34,
+                ax.scatter(q.N * dx.get(k, 1.0), q.ratio_measured, facecolors="none", edgecolors=sv.METHOD_COLOR[k], marker=sv.METHOD_MARKER[k], s=34 if not dx else 26,
                            lw=0.9, zorder=5)
     else:
         for p in ("B1", "Ours"):
@@ -72,7 +76,7 @@ def draw_panel(ax, g, rp, ad, cache: str, wl: str):
     q = ad[(ad.cache == cache) & (ad.workload == wl) & (ad.den == "B0")]
     for _, r in q.iterrows():
         k = KEY[r.num]
-        ax.scatter([r.N], [r.ratio_measured], color=sv.METHOD_COLOR[k], marker="*", s=40, lw=0.4, edgecolors="black", zorder=6)
+        ax.scatter([r.N * dx.get(k, 1.0)], [r.ratio_measured], color=sv.METHOD_COLOR[k], marker="*", s=40 if not dx else 34, lw=0.4, edgecolors="black", zorder=6)
 
 
 def make_figure():
@@ -111,19 +115,22 @@ def make_figure():
         bb = axs[i][0].get_position()
         fig.text(bb.x0 - 0.052, bb.y1 + (0.087 if i == 0 else 0.036), f"({'ab'[i]}) {ROW_TITLE[cache]}", fontsize=7.4,
                  fontweight="bold", ha="left", va="bottom")
-    # legend
+    # y = 1 reference line labelled directly in every panel (instead of a legend entry)
+    for i, row in enumerate(axs):                             # empty-cache row: left end (the curves end near 1 at the right); disk row: right end
+        for ax in row:
+            ax.annotate("eager", xy=(0.02 if i == 0 else 0.99, 1.0), xycoords=ax.get_yaxis_transform(), xytext=(0, 1.2), textcoords="offset points",
+                        ha="left" if i == 0 else "right", va="bottom", fontsize=6.6, color=sv.INK2)
+    # legend (4 x 2; same names as Fig. 2)
     from matplotlib.lines import Line2D
     H = []
-    for k, lab in (("B1", "Compile on first use"), ("Ours", "Ours"), ("AOT", "AOT-all"), ("AOT-K", "AOT-K")):
+    for k, lab in (("B1", "B1"), ("Ours", "Ours"), ("AOT", "AOT-all"), ("AOT-K", "AOT-K")):
         H.append(Line2D([], [], color=sv.METHOD_COLOR[k], marker=sv.METHOD_MARKER[k], ms=3.4, lw=1.0, mew=0, label=lab))
-    H.append(Line2D([], [], color=sv.METHOD_COLOR["Eager"], lw=0.6, label="Eager (ratio 1)"))
-    H.append(Line2D([], [], lw=0, label=" "))
-    H.append(Line2D([], [], color="0.4", lw=1.0, label="Simulator"))
-    H.append(Line2D([], [], color="0.4", lw=0.7, ls=(0, (3, 1.6)), label="Simulator, initial cost model (disk)"))
-    H.append(Line2D([], [], color="0.4", marker="o", mfc="none", mew=0.9, ms=3.8, lw=0, label=r"Real replay, $N\leq10^3$"))
+    H.append(Line2D([], [], color="0.4", lw=1.0, label="Sim., revised"))
+    H.append(Line2D([], [], color="0.4", lw=0.7, ls=(0, (3, 1.6)), label="Sim., initial (disk)"))
+    H.append(Line2D([], [], color="0.4", marker="o", mfc="none", mew=0.9, ms=3.8, lw=0, label="Real, disk"))
     H.append(Line2D([], [], color="0.4", marker="*", mfc="0.4", mec="black", mew=0.4, ms=6.5, lw=0,
-                    label=r"Real replay (empty $N{=}10^3$; disk $N{=}10^4$)"))
-    fig.legend(handles=H, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.02), columnspacing=1.0, handletextpad=0.4,
+                    label=r"Real, $10^4$ disk / $10^3$ empty"))
+    fig.legend(handles=H, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.02), columnspacing=1.2, handletextpad=0.4,
                labelspacing=0.25, fontsize=6.6)
     return fig, axs
 

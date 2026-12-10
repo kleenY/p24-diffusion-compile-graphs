@@ -1,0 +1,53 @@
+== (i) Equivalence (H200's own fp32 eager reference; frozen tolerance RMSE ratio <= 2 and LPIPS <= 0.02)
+pytest subset test_E0_matches_diffusers[False/True]: 2 passed
+  E0     512x512_b1_nocfg   rmse_ratio=1.000 lpips_vs_E0=0.0000 equiv_pass=1
+  E0     512x512_b4_cfg     rmse_ratio=1.000 lpips_vs_E0=0.0000 equiv_pass=1
+  G1     512x512_b1_nocfg   rmse_ratio=1.000 lpips_vs_E0=0.0000 equiv_pass=1
+  G1     512x512_b4_cfg     rmse_ratio=1.000 lpips_vs_E0=0.0000 equiv_pass=1
+  C1     512x512_b1_nocfg   rmse_ratio=1.028 lpips_vs_E0=0.0011 equiv_pass=1
+  C1     512x512_b4_cfg     rmse_ratio=1.161 lpips_vs_E0=0.0005 equiv_pass=1
+  C1+G1  512x512_b1_nocfg   rmse_ratio=1.390 lpips_vs_E0=0.0018 equiv_pass=1
+  C1+G1  512x512_b4_cfg     rmse_ratio=1.161 lpips_vs_E0=0.0005 equiv_pass=1
+(i) verdict: PASS
+
+== Raw matrix CSVs: 40 processes (40 expected)
+Non-ok rows: 5; cpu_contended processes (kept): 0; max load1 15.0; tier_violation processes: 0; recompile_limit_hit: 0
+
+== (ii) Steady state: C1+G1 relative to E0 (per-process steady-state median, unit = process; H200 itself)
+  512x512_b1_nocfg: E0 83.08 ms, C1+G1 30.23 ms, speedup 2.748x, diff 52.85 ms, CI[51.37,54.08] excludes 0 = True; same direction on 4090 = True (4090: E0 94.8 / C1+G1 72.1 ms = 1.315x)
+  512x512_b4_cfg: E0 172.39 ms, C1+G1 113.01 ms, speedup 1.525x, diff 59.37 ms, CI[58.86,59.79] excludes 0 = True; same direction on 4090 = True (4090: E0 402.9 / C1+G1 343.6 ms = 1.173x)
+(ii) verdict: holds
+
+== (iii) First-request time ordering E0 < G1 < C1 ~= C1+G1 (~= means relative difference <= 25%; medians, per cold tier)
+  512x512_b1_nocfg cold_empty: E0=4.58s G1=4.67s C1=78.28s C1+G1=76.14s  order=True C1~=C1+G1=True
+  512x512_b1_nocfg diskcache : E0=4.58s G1=4.67s C1=24.21s C1+G1=23.37s  order=True C1~=C1+G1=True
+  512x512_b4_cfg cold_empty: E0=4.62s G1=4.92s C1=82.80s C1+G1=82.31s  order=True C1~=C1+G1=True
+  512x512_b4_cfg diskcache : E0=4.62s G1=4.92s C1=24.89s C1+G1=24.22s  order=True C1~=C1+G1=True
+(iii) verdict: holds
+
+== (iv) Break-even request count (H200's own numbers only; 4090 listed alongside for order of magnitude only, not mixed)
+  512x512_b1_nocfg G1     cold_empty: H200 n*=4.6   4090 n*=42.8   ratio 0.11
+  512x512_b1_nocfg G1     diskcache : H200 n*=4.6   4090 n*=42.8   ratio 0.11
+  512x512_b1_nocfg C1     cold_empty: H200 n*=1937.8   4090 n*=nan   ratio nan
+  512x512_b1_nocfg C1     diskcache : H200 n*=516.9   4090 n*=357.7   ratio 1.44
+  512x512_b1_nocfg C1+G1  cold_empty: H200 n*=1355.1   4090 n*=nan   ratio nan
+  512x512_b1_nocfg C1+G1  diskcache : H200 n*=356.6   4090 n*=301.0   ratio 1.18
+  512x512_b4_cfg G1     cold_empty: H200 n*=33.1   4090 n*=156.6   ratio 0.21
+  512x512_b4_cfg G1     diskcache : H200 n*=33.1   4090 n*=156.6   ratio 0.21
+  512x512_b4_cfg C1     cold_empty: H200 n*=1441.8   4090 n*=nan   ratio nan
+  512x512_b4_cfg C1     diskcache : H200 n*=374.5   4090 n*=135.7   ratio 2.76
+  512x512_b4_cfg C1+G1  cold_empty: H200 n*=1309.4   4090 n*=nan   ratio nan
+  512x512_b4_cfg C1+G1  diskcache : H200 n*=331.0   4090 n*=131.2   ratio 2.52
+
+== Steady-state latency side by side (ms; each platform compared only with itself)
+  512x512_b1_nocfg E0     H200    83.08   4090    94.80   peak memory MB H200 2700
+  512x512_b1_nocfg G1     H200    58.86   4090    90.34   peak memory MB H200 2733
+  512x512_b1_nocfg C1     H200    45.03   4090    75.74   peak memory MB H200 2411
+  512x512_b1_nocfg C1+G1  H200    30.23   4090    72.12   peak memory MB H200 2444
+  512x512_b4_cfg E0     H200   172.39   4090   402.92   peak memory MB H200 4526
+  512x512_b4_cfg G1     H200   163.20   4090   398.55   peak memory MB H200 4560
+  512x512_b4_cfg C1     H200   118.12   4090   347.00   peak memory MB H200 3373
+  512x512_b4_cfg C1+G1  H200   113.01   4090   343.64   peak memory MB H200 3407
+
+Overall: (i)=PASS (ii)=holds (iii)=holds (iv)=reported
+Disclosure: shared node / clocks not locked / whether the node was exclusive: see the job and GPU-clock records (the GPU clock log is included; the job-info file with node and job identifiers is not part of this release; not verified here, the files take precedence); --quick is not run on the cluster (frozen gate).

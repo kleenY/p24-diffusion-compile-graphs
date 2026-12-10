@@ -23,10 +23,10 @@ matplotlib version that matters.
 
 On one RTX 4090 with Stable Diffusion 1.5 + LCM-LoRA (fp16, 4 steps), in long-lived processes with a warm disk cache, a reuse-aware,
 memory-budgeted online shape cache does **not** beat compiling every shape on first use (4.4% slower in simulation at 10^4 requests per process, 95% CI [4.3, 4.5]%, on 10 of 10
-held-out seeds; even a compile-or-eager oracle that knows every shape's future count, computed as a local optimum, gains only 0.83%); the one clear real speed-up comes from
+held-out seeds; even an oracle that knows every shape's future count and picks compile or eager per shape gains at most 1.02% on any seed by an integer-program upper bound; search finds 0.83%); the one clear real speed-up comes from
 moving the one-time cost offline: ahead-of-time (AOT) packages take 0.890x eager's total service time at 10^3 requests per process
 and 0.845x at 10^4 (0.760x on an H200), with the offline build excluded and amortized separately; the build pays only when it is shared by
-many processes (about 87 at 10^3 requests, 6 at 10^4). Every number in the paper is traced to the result
+many processes (about 87 at 10^3 requests, 6.3 at 10^4). Every number in the paper is traced to the result
 tables in `results/` (see "Paper numbers, tables and figures" below). Criteria were specified in advance, parameters were tuned on development seeds
 only, and all results use held-out seeds or unseen request streams; negative results are reported as they came out.
 
@@ -57,13 +57,14 @@ only, and all results use held-out seeds or unseen request streams; negative res
    compile cache, our online reuse-aware cache is at least 2% faster than compiling every shape on first use (B1), on at least 8 of
    10 held-out seeds. Result: 4.4% *slower* on 10 of 10 seeds (95% CI [4.3, 4.5]%); a real 10^4 replay reproduced the ordering
    (4.5% behind B1). The hypothesis is not supported.
-2. **Why.** From a warm disk cache a further shape compiles in about 4.4 s and then runs 16.5% faster, so almost every shape repays
+2. **Why.** From a warm disk cache a further shape compiles in about 4.4 s and then needs 16.5% less time, so almost every shape repays
    within a few hundred requests (break-even n* = 304 at 512x512 with capture). Waiting to see reuse before compiling therefore pays
    roughly one extra one-time cost per shape (the ski-rental regret).
 3. **The ceiling.** B1's one-time cost saturates at about 139 s once all 32 shapes have appeared, which is 43.9% of its total time at
    10^3 requests but only 7.34% at 10^4 (0.79% at 10^5). An oracle that knows every shape's count and picks compile or eager per
-   shape (computed by coordinate descent, a local optimum) saves only 0.83% over B1 at 10^4 on W2 (0.78-0.80% on W4 and W5), so the
-   2% target was out of reach even for it; this post-hoc analysis explains, but does not change, the outcome.
+   shape saves 0.83% over B1 at 10^4 on W2 by coordinate descent (0.78-0.80% on W4 and W5), and an integer program that charges each
+   shared compiled component at its cheapest first-compile cost bounds the saving by 0.90% on W2 (at most 1.02% on any seed;
+   `code/scripts/oracle_upper_bound_S5.py`, `results/S5/oracle_bound/`), so the 2% target was out of reach for compile-or-eager choices; this post-hoc analysis explains, but does not change, the outcome.
 4. **Other attempts.** A revised admission rule, a background compile thread, a subprocess pre-warm and the official Inductor tuning
    recipe also did not help, for measured reasons; see "Further attempts and exploratory runs".
 5. **Beyond the bound.** Gains need a faster steady state (the graph layer adds only about 1.7%) or removing the one-time cost from
@@ -82,8 +83,8 @@ Chinese) that are not part of this repository; their SHA-256 prefixes are in `do
 | Background compile thread | Would reach 0.9419 of B1 on W2 at 10^4 in simulation if eager requests slowed by at most 10%; on the GPU they slow by 8.6x extra (about 9.6x normal time; threshold 0.3) because of interpreter-lock contention, which re-simulates to 0.9983: no gain (switch interval 0.05 instead of 5 ms only lowers it to 3.5). | Internal report, not published (the failed test is listed in the paper's hypothesis table, `paper/latex/main_v8_appendix.tex`) |
 | Subprocess pre-warm | Avoids the lock, but the serving process still blocks about 5.8 s loading the result: 1.0066 of B1 from the disk tier; from empty caches 0.8145 of B1 but 1.031 of our policy (exploratory). | Internal report, not published |
 | Inductor max-autotune (coordinate-descent) recipe | Steady state 2.95-5.22% faster, but each new process pays 37-60 s more on the first request per shape (a lost `found_by_coordesc` flag, a known upstream issue, makes it re-run on 102 of 203 kernels); a configuration-only workaround cuts the warm first request to 6.5-15.3 s, yet on real replays at N = 300 B1 with the recipe still takes 1.088x plain B1 (CI [1.069, 1.114]; threshold 0.975). | Steady-state screening and confirmation `results/S3/accel/` (`confirm/X_confirm_result.csv`, `screen/`, `sensitivity/`); real replay arm `B1-R` in `results/S4P/p3/real_validation/measured_processes.csv` |
-| First memory recipe (whole-process cap of 16 GiB with the default allocator) | Peaks 15.7-16.2 GiB instead of 19.9-21.9 GiB, no crash, time ratios 0.9975-1.0024, but one of four configurations (capture on first use, W5, request 30, the largest shape) changes its output: under the cap cuDNN cannot allocate a 2306 MiB workspace (29 allocator failures) and silently switches convolution algorithm. Not supported. A memory model refitted with per-shape terms met its criterion in 4 of 13 cells. | `results/S4/mem_43b/fit/verdict.json` (model refit); cap runs: internal report, not published |
-| Revised memory recipe (same cap with expandable allocator segments) | Re-measured on a new stream: 4 of 4 configurations bit-identical over 900 requests each, no allocator failure, peaks 13.1-13.3 GiB (vs 19.7-20.7 uncapped), time ratios 0.997-0.999; the cap itself is then never reached (insurance only), and bit-identity under a binding cap is not shown (a cap of 10 GiB reproduces the switch). | Internal report, not published |
+| First memory recipe (caching-allocator cap of 16 GiB with the default allocator) | Peaks 15.7-16.2 GiB instead of 19.9-21.9 GiB, no crash, time ratios 0.9975-1.0024, but one of four configurations (capture on first use, W5, request 30, the largest shape) changes its output: under the cap cuDNN cannot allocate a 2306 MiB workspace (29 allocator failures) and silently switches convolution algorithm. Not supported. A memory model refitted with per-shape terms met its criterion in 4 of 13 cells. | `results/S4/mem_43b/fit/verdict.json` (model refit); cap runs: `results/S4X/x2/` (per-process tables and verdict); root-cause probe: `results/S4X/x2b_probe/` |
+| Revised memory recipe (same cap with expandable allocator segments) | Re-measured on a new stream: 4 of 4 configurations bit-identical over 900 requests each, no allocator failure, peaks 13.1-13.3 GiB (vs 19.7-20.7 uncapped), time ratios 0.997-0.999; the cap itself is then never reached (insurance only), and bit-identity under a binding cap is not shown (a cap of 10 GiB reproduces the switch). | `results/S4X/x2b/` (per-process tables, verdict, the 10 GiB check under `dev/raw/`) |
 | Initial vs revised simulator | The initial simulator over-predicted every validation cell (up to 12.5%; criterion 10%) because it lacked in-process one-time costs, which penalizes compilation and so makes the negative online result conservative; the revised cost model predicts new replays within 2.26% (empty caches: over-prediction by 4.3-13.0%). | First: `results/S3/real_validation/error_table.csv`, `verdict.json`; revised cost table `results/S4P/p3/cost_v2/` (`cost_table_v2.csv`, `cell_diff_vs_v1.csv`); new replays `results/S4P/p3/real_validation/`, `results/S4P/p5d/verdict/d123_verdict.json` |
 | AOT packages combined with CUDA Graph capture | Capture of a package fails at CFG shapes (each package call queries the event recorded by its previous call; with CFG the text encoder is called twice per capture). Follow-up probe: capturing only the UNet package, once per capture, relaxed capture mode, or loading it single-threaded gives bit-identical images but gains only 0.2-2.2% in steady state; AOT arms in the paper therefore run without capture. Exploratory. | `results/S5/probe_aot_g1/` (`verdict.txt`, `summary.csv`, `summary.json`, `M4_introspection.json`); probe code `code/scripts/probe_aot_g1_S5.py` |
 
@@ -93,7 +94,7 @@ See `docs/hardware_software.md`. Main platform: Intel Core i9-14900KF, 62 GB RAM
 (24 GB, driver 535.309.01), Ubuntu 24.04, Python 3.11, torch 2.9.1+cu126, diffusers 0.35.2. CPU-only parts
 (figures, tables, simulator, tests) run on any Linux machine with Python 3.11 and ~8 GB of RAM; only
 `--quick` and the real-GPU experiments need a GPU. Timing claims are only valid on the platform they were
-measured on; the H200 replay in the paper is reported separately and never mixed with 4090 numbers.
+measured on; the H200 replay in the paper is reported separately and never mixed with 4090 numbers (`results/S4/h200/`, `results/S4X/X7/`; see `docs/extra_results.md`).
 
 ## Install (from the lock files)
 
@@ -166,7 +167,7 @@ python -m pytest -p no:cacheprovider $(grep -v '^#' code/tests/cpu_suite.txt | g
 and the tables and figures of the earlier draft (`paper/paper/`) from the result tables, and prints one SHA per output. Numbers in the
 paper text are either such macros, traced to a result file (`paper/paper/numbers_manifest.csv`: macro, value, source file, selector,
 generating script), or written `\tn{...}` under a `% src:` comment that names the result file.
-Further scripts: `code/scripts/regime_fig_v2_S5.py` (regime map), `code/scripts/ceiling_S4X.py` (kernel breakdown and ceiling),
+Further scripts: `code/scripts/regime_fig_v2_S5.py` (regime map), `code/scripts/ceiling_S4X.py` (kernel breakdown and ceiling), `code/scripts/oracle_upper_bound_S5.py` (oracle bound; needs the N = 10^4 traces),
 `code/scripts/analyze_rare_evict_S5.py` (rare shapes and evictions). Build the paper with
 `cd paper/latex && tectonic -X compile --outdir <dir> main_v8.tex` (or any XeLaTeX/LuaLaTeX with IEEEtran and the TeX Gyre Termes font;
 the appendix is `main_v8_appendix.tex`, the two tables are `tab_modes_v8.tex` and `tab_main_v8.tex`, the bibliography `refs_v8.bib`).
@@ -177,8 +178,7 @@ a few cite internal working reports and are written `internal:INT-xx` (see `docs
 ## Redrawing the paper figures
 
 `python -m p24.paper.figs_v8.build_figs_v8 --out out_figs_v8 --compare` regenerates the eight figures of the paper
-(`fig_framework_col`, `fig_regime_col`, `fig_cost`, `fig_kernels`, `fig_policy`, `fig_replay`, `fig_regime`, `fig_qualitative`; `fig_framework_full`
-is a by-product) on the CPU in about 7 s, one sub-process per script in `code/p24/paper/figs_v8/` (each also runs alone, for example
+(`fig_framework_col`, `fig_regime_col`, `fig_cost`, `fig_kernels`, `fig_policy`, `fig_replay`, `fig_regime`, `fig_qualitative`) on the CPU in about 7 s, one sub-process per script in `code/p24/paper/figs_v8/` (each also runs alone, for example
 `python -m p24.paper.figs_v8.fig_cost_v8`); `--compare` renders the new and the shipped PDFs (`paper/latex/figs_v8/`) at 150 dpi and
 prints the pixel difference. `--out paper/latex/figs_v8` refreshes the shipped copies in place. Style and palette: `code/p24/paper/style_v8.py`.
 
@@ -232,7 +232,7 @@ Model weights are not part of this repository. Revisions are pinned in `index/mo
 code/p24/        library: simulator, policies, workload generator, runners, paper tooling, reproduce_main_figure
 code/scripts/    experiment drivers, analysis, verdict and figure scripts (one per experiment, named by stage)
 code/tests/      tests (CPU-only ones are listed in tests/cpu_suite.txt)
-docs/            DATASET.md, hardware_software.md, capture_constraints.md, workload_declaration.md, internal_sources.md, NOVELTY.md (novelty statement)
+docs/            DATASET.md, hardware_software.md, capture_constraints.md, workload_declaration.md, internal_sources.md, extra_results.md, NOVELTY.md (novelty statement)
 env/             lock file, direct requirements, constraints
 index/           model revisions and fused-weight hashes
 results/         raw CSV/JSON of all experiments, frozen cost tables, traces (N <= 1000), verdict files
@@ -262,10 +262,10 @@ reproducible from the result tables named in the same comments or in `paper/pape
 
 ## Limitations
 
-Declared (not measured) batch and guidance distributions; one sequential serving process without arrival times,
-queueing or tail latency; one GPU model (RTX 4090) as the main platform (cost model and AOT also checked on an H200);
+Declared (not measured) batch and guidance distributions; one sequential serving process without batching or concurrency
+(queueing and tail latency only post hoc: `python -m p24.paper.queueing_replay`, `results/S5/queueing/`); one GPU model (RTX 4090) as the main platform (cost model and AOT also checked on an H200);
 serving results for one model (mechanism also checked on SD-Turbo); the offline AOT build time is excluded from service
-time and its amortization is computed by the cost model; the compile-or-eager oracle is a local optimum; bit-identity under a binding memory cap is not shown; GPU clocks were not locked.
+time and its amortization is computed by the cost model; the compile-or-eager oracle bound excludes graph capture; bit-identity under a binding memory cap is not shown; GPU clocks were not locked.
 See the Discussion section and the appendix of the paper for the full list.
 
 ## Citation

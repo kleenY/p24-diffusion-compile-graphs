@@ -1,0 +1,78 @@
+{
+ "time": "2026-11-21T00:26:33",
+ "argv": [
+  "<HPC_PATH>",
+  "--raw",
+  "<HPC_PATH>",
+  "--build-dir",
+  "<HPC_PATH>",
+  "--plan",
+  "<HPC_PATH>",
+  "--fallback-csv",
+  "/tmp/1659475/p24x7c_t1/aot/fallback.csv",
+  "--out-dir",
+  "<HPC_PATH>"
+ ],
+ "raw": "<HPC_PATH>",
+ "e0_delta_cold_s": 1.0422294740565121,
+ "build_dir": "<HPC_PATH>",
+ "drop_load_over": null,
+ "n_rows": 92,
+ "rows_per_arm": {
+  "E0": 31,
+  "C1": 31,
+  "AOT": 30
+ },
+ "cells_with_data_per_arm_tier": {
+  "E0": {
+   "cold_empty": 6,
+   "cold_diskcache": 6,
+   "inproc_empty": 0,
+   "inproc_diskcache": 31
+  },
+  "C1": {
+   "cold_empty": 0,
+   "cold_diskcache": 6,
+   "inproc_empty": 0,
+   "inproc_diskcache": 31
+  },
+  "AOT": {
+   "cold_empty": 0,
+   "cold_diskcache": 5,
+   "inproc_empty": 0,
+   "inproc_diskcache": 30
+  }
+ },
+ "missing_rows": [],
+ "warnings": [
+  "E0: 25 shapes without a new-process observation got cold = inproc + delta_cold (1.0422 s, median over 6 shapes)"
+ ],
+ "aot": {
+  "delta_cold_s": 0.9622516297677066,
+  "n_shapes_with_both": 5,
+  "shapes_cold_measured": [
+   "512x512x1x0",
+   "512x512x2x0",
+   "512x768x1x0",
+   "768x512x2x0",
+   "768x768x4x1"
+  ]
+ },
+ "fallback_csv": {
+  "path": "/tmp/1659475/p24x7c_t1/aot/fallback.csv",
+  "sha16": "4bf4643a550bb4af",
+  "shapes": [
+   "512x512x3x0"
+  ]
+ },
+ "plan_sha16": "082679fce4d834fd",
+ "n_bench_processes": 30,
+ "n_aot_observations": 99,
+ "n_flagged_rows": 0,
+ "rules": "(same machinery / conventions as the 4090 block A + P5c, see scripts/build_cost_table_v2_S4P.py and scripts/aot_cost_table_S4P_P5c.py; written here before data):\n * E0 / C1 rows: scripts/build_cost_table.py (per_process / cells_from_procs, unchanged) on the bench CSVs.  X7c-specific handling (documented differences to the 4090 pipeline):\n     - p24.stats._filtered_steady drops every row with pcore_pinned != 1 (4090 P-core pinning, taskset 0-15); H200 jobs are not pinned, so pcore_pinned is set to 1 in memory here (files untouched).\n     - include_contended / include_cpu_contended = True: no process is dropped by load (card sec 2: load sensitivity is a separate analysis); --drop-load-over X drops processes whose\n       max(load1_start, load1_end) > X (used only for the sensitivity table, never for the frozen prediction).\n     - tier_violation processes (compile-cache miss in a disk-warm run) are dropped from the ONE-TIME statistics only (as in cells_from_procs).\n   Tiers: position 0 of a sequence and every single-key process = cold_diskcache (E0, a cache-independent arm, also fills cold_empty); positions >= 1 = inproc_diskcache; component first calls of keys\n   already seen in the process are NaN (the simulator's shared-key rule credits them).  Empty-cache tiers of C1 stay NaN (not measured; the replays are warm).\n * AOT rows (P5c rules): one row per shape with a package (fallback shapes have none: the simulator prices them with the E0 cells of the same table).\n     steady_ms = median over processes (all positions) of the per-process steady median;  one-time = first_req_s - the process's own steady median (>= 0);\n     inproc_diskcache = median over the sequence processes' positions >= 1; cold_diskcache = median over new-process observations (single-key processes + position 0 of the sequences);\n     shapes without a cold observation: inproc + delta_cold, delta_cold = MEDIAN over the shapes that have both of (cold - inproc) (flag aot_cold_source=imputed_delta);\n     cold_empty = build wall + cold_diskcache one-time;  inproc_empty = build wall + inproc_diskcache one-time (no sharing between shapes, upper bound);  fc_* = NaN (everything in resid_s);\n     build wall = wall-clock of the whole build process of the shape measured by the driver (build_wall.tsv; fallback: build JSON total_s), also stored raw; no exclusivity calibration k (the H200 node is shared: disclosed).\n * Every flag is written, nothing is dropped silently: nproc < 2 per measured tier -> flag; a process with status != ok contributes nothing (counted in meta.warnings).\n *",
+ "out_sha16": {
+  "cost_table_x7c.csv": "c0c1fc4ed728e8e0",
+  "addendum_x7c.csv": "bfdc155858900e42"
+ },
+ "script_sha16": "310f25b8ec056941"
+}

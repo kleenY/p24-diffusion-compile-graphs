@@ -1,0 +1,5 @@
+2308cd900b6ed7c4f3b0f2ce813a54128bdd8c2272e13e187cde034d2cb1590c  W2_N300_seed132_B.jsonl
+d6ff0bf171a199430750043cf6f52d011f7592e392250493e60ab571282367d3  W5_N300_seed132_B.jsonl
+aa691bbea98d15c6f6904c8019db5461bc44a65c4d9fbb3a96660c515fe8bb0f  ../../../../S2/cost_table/merged/cost_table.csv
+dbcafb77ced83e9877975fdf8d8b12ba765eff5277029199ede0570a76ca1e47  ../../../../S2/workload/split_A_B.parquet
+1a6a109c7e888e398d7b49c2f8e3a612e6f16f3dd8994612b487538aac2e1144  ../../../../../code/p24/workload/generate.py

@@ -1,0 +1,93 @@
+{
+ "key": "512x768_b2_cfg",
+ "time": "2026-11-20T22:35:01",
+ "torch": "2.9.1+cu126",
+ "method": "A",
+ "argv": [
+  "<HPC_PATH>",
+  "--key",
+  "512x768x2x1",
+  "--pkg-root",
+  "<HPC_PATH>",
+  "--out",
+  "<HPC_PATH>"
+ ],
+ "gpu0_other_procs_start": 0,
+ "loadavg_start": [
+  7.85,
+  8.19,
+  8.22
+ ],
+ "env": {
+  "TORCHINDUCTOR_CACHE_DIR": "/tmp/1659476/p24x7c_t0/build_cache/512x768_b2_cfg/inductor",
+  "TRITON_CACHE_DIR": "/tmp/1659476/p24x7c_t0/build_cache/512x768_b2_cfg/triton",
+  "TMPDIR": "/tmp/1659476/p24x7c_t0/build_tmp/512x768_b2_cfg",
+  "TORCHINDUCTOR_COMPILE_THREADS": "8",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "P24_PINNED_FALLBACK": "1"
+ },
+ "cpu_affinity": [
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53
+ ],
+ "mem_cap_mb": 14336,
+ "comps": {
+  "unet": {
+   "status": "ok",
+   "n_weight_inputs": 686,
+   "weight_bytes": 1719041928,
+   "export_s": 2.447555661899969,
+   "n_graph_nodes": 2660,
+   "aoti_compile_s": 72.7157804009039,
+   "package": "<HPC_PATH>",
+   "package_bytes": 10027437,
+   "peak_alloc_mb": 2375.2685546875
+  },
+  "vae": {
+   "status": "ok",
+   "n_weight_inputs": 140,
+   "weight_bytes": 98980398,
+   "export_s": 0.4017106529790908,
+   "n_graph_nodes": 557,
+   "aoti_compile_s": 17.362227007979527,
+   "package": "<HPC_PATH>",
+   "package_bytes": 3509412,
+   "peak_alloc_mb": 2917.7060546875
+  },
+  "te": {
+   "status": "ok",
+   "n_weight_inputs": 196,
+   "weight_bytes": 246120960,
+   "export_s": 0.4906197530217469,
+   "n_graph_nodes": 693,
+   "aoti_compile_s": 10.994673968991265,
+   "package": "<HPC_PATH>",
+   "package_bytes": 1958815,
+   "peak_alloc_mb": 2917.7060546875
+  }
+ },
+ "pipe_load_s": 0.5697576508391649,
+ "total_s": 105.00894616893493,
+ "build_s_sum_comps": 104.4125674457755,
+ "gpu0_other_procs_end": 0,
+ "loadavg_end": [
+  7.21,
+  7.95,
+  8.13
+ ],
+ "status": "ok"
+}

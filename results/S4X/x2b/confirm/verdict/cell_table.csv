@@ -1,0 +1,5 @@
+stream,arm,judged,status,acts,uncap_peaks_mb,limit_mb,cap_peaks_mb,M1,M2,n_crash,n_crash_oom,n_capture_failed,n_denied,uncap_n_denied,M3,n_tier_changed_all,n_tier_changed_hashed,n_same_tier,n_same_tier_equal,n_same_tier_diff,time_ratio,M4,missing,reasons
+W2,Ours,True,PASS,True,20127.6;20127.6;20127.6,18266.0,13429.6;13429.6;13429.6,True,True,0,0,0,0,0,True,0,0,900,900,0,0.9990,True,,
+W2,B4,True,PASS,True,21175.6;21175.6;21175.6,18266.0,13631.6;13631.6;13631.6,True,True,0,0,0,594,594,True,0,0,900,900,0,0.9973,True,,
+W5,Ours,True,PASS,True,21187.6;21187.6;21187.6,18266.0,13451.6;13451.6;13451.6,True,True,0,0,0,0,0,True,0,0,900,900,0,0.9990,True,,
+W5,B4,True,PASS,True,20327.6;20327.6;20327.6,18266.0,13489.6;13489.6;13489.6,True,True,0,0,0,846,846,True,0,0,900,900,0,0.9978,True,,

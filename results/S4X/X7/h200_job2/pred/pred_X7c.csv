@@ -1,0 +1,7 @@
+stream,policy,cache_mode,role,mem_budget_mb,n_requests,pred_excl_input_s,pred_input_s,pred_total_s,n_input_extrapolated,pred_warmup_s,pred_peak_graph_mb,pred_peak_reserved_est_mb,pred_n_evicted,pred_n_denied,n_events_with_fallback,event_counts,n_fallback_requests
+W2_N1000_seed130_B,B0,warm,B0,,1000,169.34533391168225,2.7877741655676003,172.13310807724986,209,0.0,0.0,14178.0,0,0,0,"{""eager_first"": 30, ""steady"": 970}",
+W2_N1000_seed130_B,B1,warm,B1,,1000,294.2434317342995,2.7877741655676003,297.03120589986713,209,0.0,0.0,12762.0,0,0,28,"{""compile"": 30, ""steady"": 970}",
+W2_N300_seed101_B,B0,warm,B0,,300,96.88621541511384,0.8776286706254016,97.76384408573924,67,0.0,0.0,14178.0,0,0,0,"{""eager_first"": 30, ""steady"": 270}",
+W2_N300_seed101_B,B1,warm,B1,,300,253.56187258960563,0.8776286706254016,254.43950126023103,67,0.0,0.0,12762.0,0,0,27,"{""compile"": 30, ""steady"": 270}",
+W2_N1000_seed130_B,B1-AOT,warm,B1-AOT,,1000,127.48914082552074,2.7877741655676003,130.27691499108835,209,0.0,0.0,12762.0,0,0,0,"{""compile"": 30, ""steady"": 970}",41.0
+W2_N300_seed101_B,B1-AOT,warm,B1-AOT,,300,86.84240812444477,0.8776286706254016,87.72003679507017,67,0.0,0.0,12762.0,0,0,0,"{""compile"": 30, ""steady"": 270}",10.0

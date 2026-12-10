@@ -1,0 +1,191 @@
+x7b prediction vs reference check: compared 189 items, consistent 189, inconsistent 0
+OK  3.2 512x512_b2_nocfg pred_E0_ms: reference 101.3 computed 101.281 diff -0.019
+OK  3.2 512x512_b2_nocfg pred_G1_ms: reference 80.1 computed 80.119 diff +0.019
+OK  3.2 512x512_b2_nocfg pred_C1+G1_ms: reference 47.1 computed 47.102 diff +0.002
+OK  3.2 512x512_b2_nocfg C1+G1/E0: reference 0.465 computed 0.465 diff +0.000
+OK  3.2 512x512_b2_nocfg G1/E0: reference 0.791 computed 0.791 diff +0.000
+OK  3.2 512x512_b2_nocfg W: reference 1.77 computed 1.768 diff -0.002
+OK  3.2 512x512_b3_nocfg pred_E0_ms: reference 119.1 computed 119.068 diff -0.032
+OK  3.2 512x512_b3_nocfg pred_G1_ms: reference 100.9 computed 100.903 diff +0.003
+OK  3.2 512x512_b3_nocfg pred_C1+G1_ms: reference 63.6 computed 63.589 diff -0.011
+OK  3.2 512x512_b3_nocfg C1+G1/E0: reference 0.534 computed 0.534 diff +0.000
+OK  3.2 512x512_b3_nocfg G1/E0: reference 0.847 computed 0.847 diff +0.000
+OK  3.2 512x512_b3_nocfg W: reference 2.52 computed 2.519 diff -0.001
+OK  3.2 512x512_b4_nocfg pred_E0_ms: reference 135.8 computed 135.833 diff +0.033
+OK  3.2 512x512_b4_nocfg pred_G1_ms: reference 120.5 computed 120.493 diff -0.007
+OK  3.2 512x512_b4_nocfg pred_C1+G1_ms: reference 79.1 computed 79.129 diff +0.029
+OK  3.2 512x512_b4_nocfg C1+G1/E0: reference 0.583 computed 0.583 diff -0.000
+OK  3.2 512x512_b4_nocfg G1/E0: reference 0.887 computed 0.887 diff +0.000
+OK  3.2 512x512_b4_nocfg W: reference 3.23 computed 3.227 diff -0.003
+OK  3.2 512x512_b1_cfg pred_E0_ms: reference 92.7 computed 92.682 diff -0.018
+OK  3.2 512x512_b1_cfg pred_G1_ms: reference 70.1 computed 70.071 diff -0.029
+OK  3.2 512x512_b1_cfg pred_C1+G1_ms: reference 39.1 computed 39.131 diff +0.031
+OK  3.2 512x512_b1_cfg C1+G1/E0: reference 0.422 computed 0.422 diff +0.000
+OK  3.2 512x512_b1_cfg G1/E0: reference 0.756 computed 0.756 diff +0.000
+OK  3.2 512x512_b1_cfg W: reference 1.41 computed 1.405 diff -0.005
+OK  3.2 512x512_b2_cfg pred_E0_ms: reference 118.2 computed 118.154 diff -0.046
+OK  3.2 512x512_b2_cfg pred_G1_ms: reference 99.8 computed 99.835 diff +0.035
+OK  3.2 512x512_b2_cfg pred_C1+G1_ms: reference 62.7 computed 62.742 diff +0.042
+OK  3.2 512x512_b2_cfg C1+G1/E0: reference 0.531 computed 0.531 diff +0.000
+OK  3.2 512x512_b2_cfg G1/E0: reference 0.845 computed 0.845 diff -0.000
+OK  3.2 512x512_b2_cfg W: reference 2.48 computed 2.481 diff +0.001
+OK  3.2 512x512_b3_cfg pred_E0_ms: reference 144.5 computed 144.518 diff +0.018
+OK  3.2 512x512_b3_cfg pred_G1_ms: reference 130.6 computed 130.641 diff +0.041
+OK  3.2 512x512_b3_cfg pred_C1+G1_ms: reference 87.2 computed 87.180 diff -0.020
+OK  3.2 512x512_b3_cfg C1+G1/E0: reference 0.603 computed 0.603 diff +0.000
+OK  3.2 512x512_b3_cfg G1/E0: reference 0.904 computed 0.904 diff -0.000
+OK  3.2 512x512_b3_cfg W: reference 3.59 computed 3.594 diff +0.004
+OK  3.2 768x768_b1_nocfg pred_E0_ms: reference 114.1 computed 114.069 diff -0.031
+OK  3.2 768x768_b1_nocfg pred_G1_ms: reference 95.1 computed 95.062 diff -0.038
+OK  3.2 768x768_b1_nocfg pred_C1+G1_ms: reference 59.0 computed 58.956 diff -0.044
+OK  3.2 768x768_b1_nocfg C1+G1/E0: reference 0.517 computed 0.517 diff -0.000
+OK  3.2 768x768_b1_nocfg G1/E0: reference 0.833 computed 0.833 diff +0.000
+OK  3.2 768x768_b1_nocfg W: reference 2.31 computed 2.308 diff -0.002
+OK  3.2 768x768_b2_nocfg pred_E0_ms: reference 162.3 computed 162.314 diff +0.014
+OK  3.2 768x768_b2_nocfg pred_G1_ms: reference 151.4 computed 151.436 diff +0.036
+OK  3.2 768x768_b2_nocfg pred_C1+G1_ms: reference 103.7 computed 103.676 diff -0.024
+OK  3.2 768x768_b2_nocfg C1+G1/E0: reference 0.639 computed 0.639 diff -0.000
+OK  3.2 768x768_b2_nocfg G1/E0: reference 0.933 computed 0.933 diff -0.000
+OK  3.2 768x768_b2_nocfg W: reference 4.35 computed 4.346 diff -0.004
+OK  3.2 768x768_b3_nocfg pred_E0_ms: reference 211.1 computed 211.147 diff +0.047
+OK  3.2 768x768_b3_nocfg pred_G1_ms: reference 208.5 computed 208.497 diff -0.003
+OK  3.2 768x768_b3_nocfg pred_C1+G1_ms: reference 148.9 computed 148.941 diff +0.041
+OK  3.2 768x768_b3_nocfg C1+G1/E0: reference 0.705 computed 0.705 diff +0.000
+OK  3.2 768x768_b3_nocfg G1/E0: reference 0.987 computed 0.987 diff +0.000
+OK  3.2 768x768_b3_nocfg W: reference 6.41 computed 6.408 diff -0.002
+OK  3.2 768x768_b4_nocfg pred_E0_ms: reference 260.0 computed 259.979 diff -0.021
+OK  3.2 768x768_b4_nocfg pred_G1_ms: reference 265.5 computed 265.557 diff +0.057
+OK  3.2 768x768_b4_nocfg pred_C1+G1_ms: reference 194.2 computed 194.206 diff +0.006
+OK  3.2 768x768_b4_nocfg C1+G1/E0: reference 0.747 computed 0.747 diff +0.000
+OK  3.2 768x768_b4_nocfg G1/E0: reference 1.021 computed 1.021 diff +0.000
+OK  3.2 768x768_b4_nocfg W: reference 8.47 computed 8.470 diff -0.000
+OK  3.2 768x768_b1_cfg pred_E0_ms: reference 139.6 computed 139.606 diff +0.006
+OK  3.2 768x768_b1_cfg pred_G1_ms: reference 124.9 computed 124.902 diff +0.002
+OK  3.2 768x768_b1_cfg pred_C1+G1_ms: reference 82.6 computed 82.627 diff +0.027
+OK  3.2 768x768_b1_cfg C1+G1/E0: reference 0.592 computed 0.592 diff -0.000
+OK  3.2 768x768_b1_cfg G1/E0: reference 0.895 computed 0.895 diff -0.000
+OK  3.2 768x768_b1_cfg W: reference 3.39 computed 3.387 diff -0.003
+OK  3.2 768x768_b2_cfg pred_E0_ms: reference 215.3 computed 215.277 diff -0.023
+OK  3.2 768x768_b2_cfg pred_G1_ms: reference 213.3 computed 213.323 diff +0.023
+OK  3.2 768x768_b2_cfg pred_C1+G1_ms: reference 152.8 computed 152.770 diff -0.030
+OK  3.2 768x768_b2_cfg C1+G1/E0: reference 0.71 computed 0.710 diff -0.000
+OK  3.2 768x768_b2_cfg G1/E0: reference 0.991 computed 0.991 diff -0.000
+OK  3.2 768x768_b2_cfg W: reference 6.58 computed 6.582 diff +0.002
+OK  3.2 768x768_b3_cfg pred_E0_ms: reference 292.3 computed 292.336 diff +0.036
+OK  3.2 768x768_b3_cfg pred_G1_ms: reference 303.4 computed 303.366 diff -0.034
+OK  3.2 768x768_b3_cfg pred_C1+G1_ms: reference 224.2 computed 224.199 diff -0.001
+OK  3.2 768x768_b3_cfg C1+G1/E0: reference 0.767 computed 0.767 diff -0.000
+OK  3.2 768x768_b3_cfg G1/E0: reference 1.038 computed 1.038 diff -0.000
+OK  3.2 768x768_b3_cfg W: reference 9.84 computed 9.836 diff -0.004
+OK  3.2 768x768_b4_cfg pred_E0_ms: reference 369.4 computed 369.395 diff -0.005
+OK  3.2 768x768_b4_cfg pred_G1_ms: reference 393.4 computed 393.409 diff +0.009
+OK  3.2 768x768_b4_cfg pred_C1+G1_ms: reference 295.6 computed 295.627 diff +0.027
+OK  3.2 768x768_b4_cfg C1+G1/E0: reference 0.8 computed 0.800 diff +0.000
+OK  3.2 768x768_b4_cfg G1/E0: reference 1.065 computed 1.065 diff +0.000
+OK  3.2 768x768_b4_cfg W: reference 13.09 computed 13.090 diff -0.000
+OK  3.3 #1 E0(b): reference 101.3 computed 101.281 diff -0.019
+OK  3.3 #1 C1+G1(b'): reference 79.1 computed 79.129 diff +0.029
+OK  3.3 #1 diff%: reference 22.0 computed 21.872 diff -0.128
+OK  3.3 #1 R1 true: reference True computed 1.0
+OK  3.3 #1 R2 true: reference True computed 1.0
+OK  3.3 #1 edge: reference False computed 0.0
+OK  3.3 #1 4090 true: reference False computed 0.0
+OK  3.3 #2 E0(b): reference 119.1 computed 119.068 diff -0.032
+OK  3.3 #2 C1+G1(b'): reference 79.1 computed 79.129 diff +0.029
+OK  3.3 #2 diff%: reference 34.0 computed 33.542 diff -0.458
+OK  3.3 #2 R1 true: reference True computed 1.0
+OK  3.3 #2 R2 true: reference True computed 1.0
+OK  3.3 #2 edge: reference False computed 0.0
+OK  3.3 #2 4090 true: reference False computed 0.0
+OK  3.3 #3 E0(b): reference 92.7 computed 92.682 diff -0.018
+OK  3.3 #3 C1+G1(b'): reference 62.7 computed 62.742 diff +0.042
+OK  3.3 #3 diff%: reference 32.0 computed 32.304 diff +0.304
+OK  3.3 #3 R1 true: reference True computed 1.0
+OK  3.3 #3 R2 true: reference True computed 1.0
+OK  3.3 #3 edge: reference False computed 0.0
+OK  3.3 #3 4090 true: reference False computed 0.0
+OK  3.3 #4 E0(b): reference 114.1 computed 114.069 diff -0.031
+OK  3.3 #4 C1+G1(b'): reference 103.7 computed 103.676 diff -0.024
+OK  3.3 #4 diff%: reference 9.0 computed 9.111 diff +0.111
+OK  3.3 #4 R1 true: reference True computed 1.0
+OK  3.3 #4 R2 true: reference True computed 1.0
+OK  3.3 #4 edge: reference False computed 0.0
+OK  3.3 #4 4090 true: reference False computed 0.0
+OK  3.3 #5 E0(b): reference 162.3 computed 162.314 diff +0.014
+OK  3.3 #5 C1+G1(b'): reference 194.2 computed 194.206 diff +0.006
+OK  3.3 #5 diff%: reference -20.0 computed -19.648 diff +0.352
+OK  3.3 #5 R1 true: reference False computed 0.0
+OK  3.3 #5 R2 true: reference True computed 1.0
+OK  3.3 #5 edge: reference True computed 1.0
+OK  3.3 #5 4090 true: reference False computed 0.0
+OK  3.3 #6 E0(b): reference 211.1 computed 211.147 diff +0.047
+OK  3.3 #6 C1+G1(b'): reference 194.2 computed 194.206 diff +0.006
+OK  3.3 #6 diff%: reference 8.0 computed 8.023 diff +0.023
+OK  3.3 #6 R1 true: reference True computed 1.0
+OK  3.3 #6 R2 true: reference True computed 1.0
+OK  3.3 #6 edge: reference False computed 0.0
+OK  3.3 #6 4090 true: reference False computed 0.0
+OK  3.3 #7 E0(b): reference 139.6 computed 139.606 diff +0.006
+OK  3.3 #7 C1+G1(b'): reference 152.8 computed 152.770 diff -0.030
+OK  3.3 #7 diff%: reference -9.0 computed -9.429 diff -0.429
+OK  3.3 #7 R1 true: reference False computed 0.0
+OK  3.3 #7 R2 true: reference True computed 1.0
+OK  3.3 #7 edge: reference True computed 1.0
+OK  3.3 #7 4090 true: reference False computed 0.0
+OK  3.3 #8 E0(b): reference 215.3 computed 215.277 diff -0.023
+OK  3.3 #8 C1+G1(b'): reference 295.6 computed 295.627 diff +0.027
+OK  3.3 #8 diff%: reference -37.0 computed -37.324 diff -0.324
+OK  3.3 #8 R1 true: reference False computed 0.0
+OK  3.3 #8 R2 true: reference False computed 0.0
+OK  3.3 #8 edge: reference False computed 0.0
+OK  3.3 #8 4090 true: reference False computed 0.0
+OK  3.3 #9 E0(b): reference 292.3 computed 292.336 diff +0.036
+OK  3.3 #9 C1+G1(b'): reference 295.6 computed 295.627 diff +0.027
+OK  3.3 #9 diff%: reference -1.0 computed -1.126 diff -0.126
+OK  3.3 #9 R1 true: reference False computed 0.0
+OK  3.3 #9 R2 true: reference True computed 1.0
+OK  3.3 #9 edge: reference True computed 1.0
+OK  3.3 #9 4090 true: reference False computed 0.0
+OK  3.4 512x512_b2_nocfg n4090: reference 220.0 computed 219.918 diff -0.082
+OK  3.4 512x512_b2_nocfg pred nH200: reference 346.0 computed 346.478 diff +0.478
+OK  3.4 512x512_b2_nocfg H200>4090: reference True computed 1.0
+OK  3.4 512x512_b3_nocfg n4090: reference 171.0 computed 170.647 diff -0.353
+OK  3.4 512x512_b3_nocfg pred nH200: reference 329.0 computed 328.576 diff -0.424
+OK  3.4 512x512_b3_nocfg H200>4090: reference True computed 1.0
+OK  3.4 512x512_b4_nocfg n4090: reference 151.0 computed 150.962 diff -0.038
+OK  3.4 512x512_b4_nocfg pred nH200: reference 340.0 computed 340.185 diff +0.185
+OK  3.4 512x512_b4_nocfg H200>4090: reference True computed 1.0
+OK  3.4 512x512_b1_cfg n4090: reference 281.0 computed 281.459 diff +0.459
+OK  3.4 512x512_b1_cfg pred nH200: reference 357.0 computed 356.711 diff -0.289
+OK  3.4 512x512_b1_cfg H200>4090: reference True computed 1.0
+OK  3.4 512x512_b2_cfg n4090: reference 181.0 computed 180.730 diff -0.270
+OK  3.4 512x512_b2_cfg pred nH200: reference 350.0 computed 350.356 diff +0.356
+OK  3.4 512x512_b2_cfg H200>4090: reference True computed 1.0
+OK  3.4 512x512_b3_cfg n4090: reference 130.0 computed 129.568 diff -0.432
+OK  3.4 512x512_b3_cfg pred nH200: reference 332.0 computed 332.473 diff +0.473
+OK  3.4 512x512_b3_cfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b1_nocfg n4090: reference 182.0 computed 181.877 diff -0.123
+OK  3.4 768x768_b1_nocfg pred nH200: reference 350.0 computed 350.010 diff +0.010
+OK  3.4 768x768_b1_nocfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b2_nocfg n4090: reference 135.0 computed 135.005 diff +0.005
+OK  3.4 768x768_b2_nocfg pred nH200: reference 347.0 computed 346.554 diff -0.446
+OK  3.4 768x768_b2_nocfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b3_nocfg n4090: reference 122.0 computed 122.059 diff +0.059
+OK  3.4 768x768_b3_nocfg pred nH200: reference 339.0 computed 338.595 diff -0.405
+OK  3.4 768x768_b3_nocfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b4_nocfg n4090: reference 112.0 computed 112.045 diff +0.045
+OK  3.4 768x768_b4_nocfg pred nH200: reference 331.0 computed 331.499 diff +0.499
+OK  3.4 768x768_b4_nocfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b1_cfg n4090: reference 153.0 computed 153.387 diff +0.387
+OK  3.4 768x768_b1_cfg pred nH200: reference 350.0 computed 349.834 diff -0.166
+OK  3.4 768x768_b1_cfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b2_cfg n4090: reference 117.0 computed 117.103 diff +0.103
+OK  3.4 768x768_b2_cfg pred nH200: reference 331.0 computed 331.367 diff +0.367
+OK  3.4 768x768_b2_cfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b3_cfg n4090: reference 99.0 computed 98.957 diff -0.043
+OK  3.4 768x768_b3_cfg pred nH200: reference 313.0 computed 312.727 diff -0.273
+OK  3.4 768x768_b3_cfg H200>4090: reference True computed 1.0
+OK  3.4 768x768_b4_cfg n4090: reference 86.0 computed 86.309 diff +0.309
+OK  3.4 768x768_b4_cfg pred nH200: reference 297.0 computed 296.932 diff -0.068
+OK  3.4 768x768_b4_cfg H200>4090: reference True computed 1.0
+ALL CONSISTENT (|diff|<=0.5, signs identical)

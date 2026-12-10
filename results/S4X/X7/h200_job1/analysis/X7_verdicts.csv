@@ -1,0 +1,13 @@
+item,verdict,note,n_empty,n_fail,within_all,set
+X7a,FAIL,criterion 1 met / criterion 2 not met: failures eliminated but first-request or steady-state times changed with the cache location; not met by the original criterion,24.0,0.0,False,
+(1) steady-state ratio (descriptive),rule usable,pooled median abs rel err 5.9%,,,,
+J1,PASS,hits 8/9,,,,all processes
+J2,PASS,,,,,all processes
+J3,PASS,hits 14/14,,,,all processes
+padding verdict,PASS,,,,,all processes
+J1,PASS,hits 8/9,,,,high-load processes removed
+J2,PASS,,,,,high-load processes removed
+J3,PASS,hits 14/14,,,,high-load processes removed
+padding verdict,PASS,,,,,high-load processes removed
+load sensitivity,NOT_SENSITIVE,,,,,
+port smoke test,FAIL,,,,,

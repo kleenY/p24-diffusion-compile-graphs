@@ -1,0 +1,157 @@
+{
+ "tag": "AOTW_512x512_b1_nocfg_p2",
+ "arm": "AOTW",
+ "keys": [
+  "512x512_b1_nocfg"
+ ],
+ "proc_id": 2,
+ "time": "2026-11-21T00:25:41",
+ "argv": [
+  "<HPC_PATH>",
+  "--keys",
+  "512x512x1x0",
+  "--pkg-root",
+  "/tmp/1659475/p24x7c_t1/aot/pkg",
+  "--proc-id",
+  "2",
+  "--out",
+  "<HPC_PATH>",
+  "--reps",
+  "10",
+  "--warm",
+  "3",
+  "--comp-reps",
+  "0"
+ ],
+ "torch": "2.9.1+cu126",
+ "smi_start": "No devices were found",
+ "gpu0_other_procs_start": 0,
+ "loadavg_start": [
+  6.04,
+  4.75,
+  4.41
+ ],
+ "cpu_affinity": [
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47
+ ],
+ "mem_cap_mb": 14336,
+ "reps": 10,
+ "env": {
+  "TMPDIR": "/tmp/1659475/p24x7c_t1/tmp",
+  "CUDA_VISIBLE_DEVICES": "0",
+  "P24_PINNED_FALLBACK": "1"
+ },
+ "status": "ok",
+ "per_key": [
+  {
+   "key": "512x512_b1_nocfg",
+   "status": "ok",
+   "snap_before": {
+    "label": "before_512x512_b1_nocfg",
+    "dev_used_mb": 2726.875,
+    "smi_used_mb": NaN,
+    "torch_reserved_mb": 2108.0,
+    "torch_alloc_mb": 2056.6103515625
+   },
+   "prepare": {
+    "load_s": 0.20589828700758517,
+    "first_gen_s": 4.304986452916637,
+    "load_plus_first_gen_s": 4.510884739924222,
+    "compile_s": 4.510884739924222,
+    "load_te_s": 0.1961377749685198,
+    "load_unet_s": 0.006444002967327833,
+    "load_vae_s": 0.0029830191051587462,
+    "load_dev_delta_mb": 2.0,
+    "load_reserved_delta_mb": 0.0
+   },
+   "first_req_s": 4.547540624043904,
+   "steady_n": 10,
+   "steady_wall_median_ms": 33.67915702983737,
+   "steady_gpu_median_ms": 33.651376724243164,
+   "steady_wall_mean_ms": 33.71680690906942,
+   "steady_wall_min_ms": 33.64189399871975,
+   "steady_wall_max_ms": 34.103080979548395,
+   "steady_wall_all_ms": [
+    33.659090055152774,
+    33.650250057689846,
+    33.692663069814444,
+    33.69048808235675,
+    33.66782597731799,
+    33.64189399871975,
+    33.64817099645734,
+    33.69539394043386,
+    34.103080979548395,
+    33.71921193320304
+   ],
+   "steady_peak_alloc_mb": 2410.6640625,
+   "steady_peak_reserved_mb": 2724.0,
+   "comp_median_ms": {},
+   "snap_after": {
+    "label": "after_512x512_b1_nocfg",
+    "dev_used_mb": 3420.875,
+    "smi_used_mb": NaN,
+    "torch_reserved_mb": 2724.0,
+    "torch_alloc_mb": 2089.6103515625
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "label": "baseline_pipe_weights_ctx",
+   "dev_used_mb": 2726.875,
+   "smi_used_mb": NaN,
+   "torch_reserved_mb": 2108.0,
+   "torch_alloc_mb": 2056.6103515625
+  },
+  {
+   "label": "end_before_empty_cache",
+   "dev_used_mb": 3420.875,
+   "smi_used_mb": NaN,
+   "torch_reserved_mb": 2724.0,
+   "torch_alloc_mb": 2089.6103515625
+  },
+  {
+   "label": "end_after_empty_cache",
+   "dev_used_mb": 2838.875,
+   "smi_used_mb": NaN,
+   "torch_reserved_mb": 2142.0,
+   "torch_alloc_mb": 2089.6103515625
+  }
+ ],
+ "pipe_load_s": 0.5362802590243518,
+ "load_log": [
+  {
+   "key": "512x512_b1_nocfg",
+   "load_te_s": 0.1961377749685198,
+   "load_unet_s": 0.006444002967327833,
+   "load_vae_s": 0.0029830191051587462,
+   "load_s": 0.2055647970410064,
+   "load_dev_delta_mb": 2.0,
+   "load_reserved_delta_mb": 0.0
+  }
+ ],
+ "peak_alloc_mb": 2410.6640625,
+ "gpu0_other_procs_end": 0,
+ "loadavg_end": [
+  5.87,
+  4.73,
+  4.41
+ ],
+ "smi_end": "No devices were found",
+ "proc_total_s": 5.812906167004257
+}

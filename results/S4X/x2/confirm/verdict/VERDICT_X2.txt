@@ -1,0 +1,26 @@
+S4-X X2 confirmation verdict   C=16384  delta=1718  C+delta=18102 MB   records=36
+
+[W2/Ours] JUDGED status=PASS acts=True (uncapped NVML peaks 20423.6;20423.6;20423.6)
+    M1 True (capped peaks 16495.6;16495.6;16495.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 0 [uncapped: 0])
+    M3 True (same-tier equal 96/96, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 1.0022; cap 63.4;63.6;63.6 s / uncap 63.4;63.6;63.4 s)
+[W2/B4] JUDGED status=PASS acts=True (uncapped NVML peaks 20947.6;20947.6;20947.6)
+    M1 True (capped peaks 16445.6;16445.6;16445.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 456 [uncapped: 456])
+    M3 True (same-tier equal 96/96, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 1.0024; cap 63.4;63.6;63.5 s / uncap 63.3;63.4;63.6 s)
+[W2/B1-AOT] REPORT_ONLY status=PASS acts=False (uncapped NVML peaks 10667.6;10667.6;10667.6)
+    M1 True (capped peaks 10667.6;10667.6;10667.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 0 [uncapped: 0])
+    M3 True (same-tier equal 96/96, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 1.0005; cap 59.9;59.9;59.8 s / uncap 59.6;60.0;59.8 s)
+[W5/Ours] JUDGED status=PASS acts=True (uncapped NVML peaks 20849.6;20849.6;20849.6)
+    M1 True (capped peaks 16553.6;16117.6;16553.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 0 [uncapped: 0])
+    M3 True (same-tier equal 111/111, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 1.0013; cap 70.9;70.9;70.9 s / uncap 70.8;71.0;70.8 s)
+[W5/B4] JUDGED status=FAIL acts=True (uncapped NVML peaks 22429.6;22429.6;22429.6)
+    M1 True (capped peaks 16579.6;16579.6;16579.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 735 [uncapped: 735])
+    M3 False (same-tier equal 108/111, diff 3; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 1.0006; cap 71.0;71.2;71.1 s / uncap 71.0;71.1;71.2 s)
+    - M3 p0: 1 same-tier hash difference(s)
+    - M3 p1: 1 same-tier hash difference(s)
+    - M3 p2: 1 same-tier hash difference(s)
+[W5/B1-AOT] REPORT_ONLY status=PASS acts=False (uncapped NVML peaks 11069.6;11069.6;11069.6)
+    M1 True (capped peaks 11069.6;11069.6;11069.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 0 [uncapped: 0])
+    M3 True (same-tier equal 111/111, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 0.9975; cap 70.6;70.7;70.5 s / uncap 70.6;70.7;70.9 s)
+
+failing cells: ['W5/B4']; incomplete: none; not acting (excluded): none; arms without an acting cell: none
+X2_VERDICT=FAILS

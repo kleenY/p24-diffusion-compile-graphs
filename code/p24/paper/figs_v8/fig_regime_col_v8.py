@@ -1,7 +1,8 @@
 """v8 column-width regime map, W2 only (data, series and markers identical to fig_regime_v8; original script scripts/regime_fig_v2_S5.py, page 2).
 
 (a) empty caches (build charged per process), (b) warm disk cache; total time / Eager versus N.  3.5 in wide.
-Clipping: panel (a) none (log y, 0.7-230); panel (b) y limited to 0.6-1.6, so Compile-on-first-use (up to ~5x at N=100, 1.38 at N=1000) leaves the panel at N=100.
+Real-replay markers are shifted horizontally by +-7 % of N per method (DX) so that they do not hide each other; B1 above the panel limit at N=100 and 300 is marked by arrows in panel (b).
+Clipping: panel (a) none (log y, 0.7-230); panel (b) y limited to 0.6-1.6, so Compile-on-first-use (4.6 at N=100, 2.4-2.7 at N=300, 1.38 at N=1000) leaves the panel at N=100 and 300.
     cd code; python -B -m p24.paper.figs_v8.fig_regime_col_v8 [--check]
 --check compares the plotted arrays of both panels with the original's W2 panels (original cmd_plot run into a scratch directory).  CPU only.
 """
@@ -28,13 +29,23 @@ YLIM = {"empty": (0.7, 230), "disk": (0.6, 1.6)}
 TICKS = {"empty": [1, 2, 5, 10, 50, 200], "disk": [0.6, 0.8, 1.0, 1.2, 1.4, 1.6]}
 
 
-def make_figure():
-    plt = sv.mpl(6.8)
+FS = 7.0            # tick / axis-label text size (pt); legend 7.2 so that mathtext superscripts (0.7x) stay >= 5 pt
+FS_LEG = 7.2
+# horizontal offsets (multiplicative, on the log N axis) of the real-replay markers, so that open markers / stars of different methods at the
+# same N do not hide each other (the simulator lines are not shifted); +-7 % of N
+DX = {"B1": 0.93, "Ours": 1.07, "AOT": 0.93, "AOT-K": 1.07}
+CLIPPED_N = (100, 300)          # panel (b): B1 is 4.6 (N=100) and 2.4-2.7 (N=300), above the 1.6 axis limit
+LEG_ROW = 0.074                 # vertical distance between the two legend rows (figure fraction)
+TOP = 0.76
+
+
+def make_figure(stagger: bool = True):
+    plt = sv.mpl(FS)
     g, rp, ad = F.load()
     fig, axs = plt.subplots(1, 2, figsize=FIG_SIZE, facecolor="white")
     for ax, cache, lab in zip(axs, ("empty", "disk"), ("(a) Empty caches", "(b) Warm disk cache")):
         sv.style_ax(ax)
-        F.draw_panel(ax, g, rp, ad, cache, WL)
+        F.draw_panel(ax, g, rp, ad, cache, WL, dx=DX if stagger else None)
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_ylim(*YLIM[cache])
@@ -44,20 +55,30 @@ def make_figure():
         ax.set_xticks(F.NS)
         ax.set_xticklabels([str(n) if n < 1000 else f"{n // 1000}k" for n in F.NS])
         ax.minorticks_off()
+        ax.tick_params(labelsize=FS, length=2.5, pad=2)
         ax.grid(True, axis="x", color=sv.GRID, linewidth=0.4)
-        ax.set_xlabel("Requests per process $N$", labelpad=1)
-        ax.set_title(lab, loc="left", fontsize=6.8, pad=2.5)
-    axs[0].set_ylabel("Total time / Eager", labelpad=1.5)
+        ax.set_xlabel("Requests per process $N$", labelpad=1, fontsize=FS)
+        ax.set_title(lab, loc="left", fontsize=FS + 0.4, pad=2.5)
+    axs[0].set_ylabel("Total time / Eager", labelpad=1.5, fontsize=FS)
+    # panel (b): B1 leaves the panel at small N (4.6 at N=100, 2.4-2.7 at N=300 > 1.6): marked by an arrow at the top edge
+    col = sv.METHOD_COLOR["B1"]
+    for n in CLIPPED_N:
+        axs[1].annotate("", xy=(n, 1.0), xytext=(n, 0.87), xycoords=("data", "axes fraction"), textcoords=("data", "axes fraction"),
+                        arrowprops=dict(arrowstyle="-|>", color=col, lw=0.9, mutation_scale=5.5, shrinkA=0, shrinkB=0), annotation_clip=False)
+        axs[1].text(n * 1.1, 0.935, "B1", transform=axs[1].get_xaxis_transform(), color=col, fontsize=FS, ha="left", va="center")
     H = []
-    for k, lab in (("B1", "Compile on first use"), ("Ours", "Ours"), ("AOT", "AOT-all"), ("AOT-K", "AOT-K")):
-        H.append(Line2D([], [], color=sv.METHOD_COLOR[k], marker=sv.METHOD_MARKER[k], ms=3.2, lw=1.0, mew=0, label=lab))
+    for k, lab in (("B1", "B1"), ("Ours", "Ours"), ("AOT", "AOT-all"), ("AOT-K", "AOT-K")):
+        H.append(Line2D([], [], color=sv.METHOD_COLOR[k], marker=sv.METHOD_MARKER[k], ms=3.4, lw=1.0, mew=0, label=lab))
     H.append(Line2D([], [], color=sv.METHOD_COLOR["Eager"], lw=0.6, label="Eager"))
-    H.append(Line2D([], [], color="0.4", lw=1.0, label="Simulator"))
-    H.append(Line2D([], [], color="0.4", marker="o", mfc="none", mew=0.9, ms=3.6, lw=0, label=r"Real replay, disk, $N\leq10^3$"))
-    H.append(Line2D([], [], color="0.4", marker="*", mfc="0.4", mec="black", mew=0.4, ms=6, lw=0, label=r"Real replay, $N{=}10^4$ or empty"))
-    fig.legend(handles=H, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.025), columnspacing=0.8, handletextpad=0.35, labelspacing=0.2,
-               fontsize=5.6, handlelength=1.5)
-    fig.subplots_adjust(left=0.115, right=0.995, bottom=0.185, top=0.79, wspace=0.28)
+    fig.legend(handles=H, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.0), columnspacing=1.2, handletextpad=0.4, labelspacing=0.2,
+               fontsize=FS_LEG, handlelength=1.6, borderaxespad=0)
+    H2 = [Line2D([], [], color="0.4", lw=1.0, label="Sim. revised"),
+          Line2D([], [], color="0.4", lw=0.8, ls=(0, (3, 1.6)), label="Sim. initial"),
+          Line2D([], [], color="0.4", marker="o", mfc="none", mew=0.9, ms=3.2, lw=0, label="Real, disk"),
+          Line2D([], [], color="0.4", marker="*", mfc="0.4", mec="black", mew=0.4, ms=6, lw=0, label=r"Real, $10^4$ disk / $10^3$ empty")]
+    fig.legend(handles=H2, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0 - LEG_ROW), columnspacing=0.6, handletextpad=0.25,
+               labelspacing=0.2, fontsize=FS_LEG, handlelength=1.5, borderaxespad=0)
+    fig.subplots_adjust(left=0.115, right=0.995, bottom=0.185, top=TOP, wspace=0.28)
     return fig, axs
 
 
@@ -95,7 +116,7 @@ def main(argv=None) -> int:
     sv.save(fig, FIG_NAME)
     print("wrote", sv.FIG_DIR / f"{FIG_NAME}.pdf")
     if a.check:
-        run_check(axs)
+        run_check(make_figure(stagger=False)[1])          # the check compares the un-shifted marker positions
     return 0
 
 

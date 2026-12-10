@@ -1,0 +1,8 @@
+item,value,line,verdict,note
+H1_ratio_aot_over_b0_N1000,0.759682,0.9,PASS,
+H2_err_B0_N1000,0.015219,0.05,PASS,
+H2_err_B1-AOT_N1000,0.018906,0.05,PASS,
+OVERALL,SUPPORTED,,SUPPORTED,not applicable (no process above the threshold)
+OVERALL_load_sensitivity,SUPPORTED,drop load>48,SUPPORTED,n_high=0
+V2_pred_before_replay,True,,PASS,
+V3_h200,True,,PASS,

@@ -18,9 +18,9 @@ Our literature search was careful but not exhaustive. "Closest prior work" refer
 - a steady-state latency;
 - a graph memory.
 
-The break-even count n* = c/Δ is the number of requests after which a mode repays its one-time cost. For compilation with capture at 512² (batch one), it is 304 requests from a warm disk cache and 1826 from empty caches; for capture alone it is 43.
+The break-even count n* = c/Δ is the number of requests after which a mode repays its one-time cost. For compilation with capture at 512² (batch one), it is 304 requests from a warm disk cache and 1826 from empty caches, with the compile and capture costs measured separately (293 and 1806 from the first request in this mode alone); for capture alone it is 43.
 
-Deciding online when to upgrade a shape is a ski-rental problem, and the break-even rule pays at most one additional one-time cost per shape. A compile-or-eager oracle that knows every shape's request count estimates the most an online compile-or-eager rule could gain. We compute it by coordinate descent, which gives a local optimum.
+Deciding online when to upgrade a shape is a ski-rental problem, and the break-even rule pays at most one additional one-time cost per shape (plus one request's saving). A compile-or-eager oracle that knows every shape's request count bounds what an online compile-or-eager rule could gain. Coordinate descent gives a feasible solution; an integer program that charges each shared compiled component at its cheapest first-compile cost gives an upper bound on the saving.
 
 Every per-process one-time cost is charged to service time. The offline build of ahead-of-time packages is amortized over the processes that share it (Eq. 3).
 
@@ -35,10 +35,10 @@ We apply the decision per request shape in a diffusion service, using a measured
 
 ### 2. Where the speed-up comes from, and what a memory cap costs (Secs. V-A, V-D; App. C, F)
 
-*New.* We give a kernel-level account of one short diffusion request.
+*New.* We give a kernel-level account of one short diffusion request on the RTX 4090.
 - **Compilation.** At 512² (batch one), it cuts GPU kernel time by 20.7% and the number of kernels per request from 5134 to 3180. The large operators (convolution, GEMM, attention) change by only 0.4%.
 - **Layout conversions.** Removing cuDNN layout conversions alone accounts for 81% of the net reduction.
-- **Capture.** It removes host launch gaps, not kernels. It saves 4.4–5.7 ms per request, 1.2–1.4 times the derived GPU idle time of 3.4–4.5 ms. As a share of a request, this saving falls from 11.65% at 256² (batch one) to 0.55% at 768² (batch four, CFG).
+- **Capture.** It removes host launch gaps, not kernels. It saves 4.4–5.7 ms per request, 1.2–1.4 times the derived GPU idle time of 3.4–4.5 ms. As a share of a request, this saving falls from 11.65% at 256² (batch one) to 0.55% at 768² (batch four, CFG). On an H200, capture alone is 1.41× faster than eager at 512² (not traced), so the small capture gain is specific to the 4090.
 - **Second model.** Both mechanisms recur on SD-Turbo.
 
 **Memory cap.** A binding 16 GiB allocator cap broke output bit-identity in one of four configurations. A 2306 MiB cuDNN workspace no longer fit, so cuDNN silently switched convolution algorithm. With expandable segments, whole-process peaks fell to 13.1–13.3 GiB and outputs were bit-identical in four of four configurations, but the cap was then not reached.
@@ -51,20 +51,20 @@ Neither quantifies, for a diffusion request, which kernels compilation removes o
 
 PyTorch documents a per-process memory fraction, which limits only its caching allocator, and expandable segments. We found no report of a whole-process memory bound over many shapes combined with an output-identity check.
 
-### 3. A negative result for online caching in long-lived processes with warm caches, explained by a cost bound and an oracle estimate (Sec. V-B; App. D)
+### 3. A negative result for online caching in long-lived processes with warm caches, explained by two bounds (Sec. V-B; App. D)
 
 *New.* The setting is 10^4 requests per process from a warm disk cache. Our online cache is reuse-aware, memory-budgeted and falls back to eager execution.
 - **Simulator.** The cache is 4.4% slower than compiling every shape on first use (95% CI [4.3, 4.5]%, slower on all ten held-out seeds).
 - **Real replay.** A fresh stream keeps the order: the cache takes 0.942× and compiling on first use 0.902× the eager service time.
 
-A cost bound and an oracle estimate explain the result. From a warm disk cache, compiling on first use spends only 7.34% of its time on one-time costs at 10^4 requests, and the compile-or-eager oracle saves 0.83%.
+Two bounds explain the result. From a warm disk cache, compiling on first use spends only 7.34% of its time on one-time costs at 10^4 requests. Even with known request counts, compile-or-eager choices save 0.83% (coordinate descent) and at most 0.90% (integer-program bound; at most 1.02% on any seed), well below the 2% target.
 
 Other designs do not help, for measured reasons:
 - posterior-based admission takes 1.047× the time of compiling on first use;
 - background compilation slows concurrent eager requests 9.6-fold;
 - Inductor kernel tuning takes 1.088× that time at 300 requests.
 
-From empty caches at 10^3 requests, the cache avoids the 4.44× loss of compiling on first use and ties eager (0.997). This is an avoided loss, not a speed-up.
+From empty caches at 10^3 requests, the cache avoids the 4.44× loss of compiling on first use and ties eager (0.997). This is an avoided loss, not a speed-up. In a post-hoc queueing replay with Poisson arrivals at half of eager's capacity, compiling on first use from empty caches builds a backlog that never clears within the stream (99th-percentile latency 638 s against 1.26 s for eager and the cache); from a warm disk cache, the cache's 99th percentile is 4.9 s (eager 1.32 s, compiling on first use 69 s).
 
 *Closest prior work.*
 - vLLM and SGLang capture graphs for configured batch sizes.
@@ -72,17 +72,17 @@ From empty caches at 10^3 requests, the cache avoids the 4.44× loss of compilin
 - stable-fast and OneDiff compile diffusion pipelines and report steady-state speed-ups for fixed shapes; their READMEs mention dynamic shapes, but we found no per-shape cost accounting.
 - Diffusion serving systems choose model variants (DiffServe) or batch mixed resolutions (MixFusion, PPoPP 2026).
 
-None of these charges per-shape compilation to service time or estimates what online rules could gain.
+None of these charges per-shape compilation to service time or bounds what online rules could gain.
 
-### 4. Ahead-of-time packages for a bounded shape set, and when each strategy wins (Sec. V-C, Fig. 2; App. E)
+### 4. Ahead-of-time packages for a bounded shape set, and when each strategy pays off (Sec. V-C, Fig. 2; App. E)
 
 *New.* With packages prebuilt on disk, AOTInductor packages take 0.890× the eager service time on fresh real streams at 10^3 requests per process (95% CI [0.8895, 0.8907]), and 0.845× at 10^4.
 
-The offline build (about 35 min) is excluded from these ratios. By Eq. (3), it pays only when shared: by about 87 processes at 10^3 requests, or 6 at 10^4.
+The offline build (about 35 min) is excluded from these ratios. By Eq. (3), it pays only when shared: by about 87 processes at 10^3 requests, or 6.3 at 10^4.
 
 A bounded set of 15 of 32 shapes, chosen by the break-even model, needs 985 instead of 2096 s of build time. On fresh 10^3-request W2 and W5 streams, it takes 0.994× and 1.002× the full set's time.
 
-On an H200, AOT takes 0.760× the eager time at 10^3. A regime map shows which strategy wins as a function of requests per process and cache state.
+On an H200, AOT takes 0.760× the eager time at 10^3. A regime map shows which strategy pays off as a function of requests per process and cache state.
 
 *Closest prior work.*
 - AOTInductor is a PyTorch feature; we claim nothing for ahead-of-time compilation itself.
@@ -93,14 +93,14 @@ On an H200, AOT takes 0.760× the eager time at 10^3. A regime map shows which s
 
 Within our search, no prior work does all three of the following for a mixed-shape diffusion workload under a memory budget:
 - charges every per-shape compilation and capture cost to service time;
-- estimates, with a compile-or-eager oracle, what an online rule could gain;
+- bounds, with a compile-or-eager oracle, what an online rule could gain;
 - validates the analysis on real request replays.
 
 ## What we do not claim
 
 - **Online cache.** It is not faster than compiling on first use in long-lived processes with warm caches; the primary hypothesis was not supported.
 - **Empty caches.** There the cache only ties eager (0.997). It avoids a loss and is not a speed-up.
-- **Oracle.** It is computed by coordinate descent (a local optimum) and excludes capture, so its 0.83% is an estimate, not a proven bound.
+- **Oracle.** Its bound (at most 1.02%) covers compile-or-eager choices only; it excludes graph capture and the memory budget.
 - **AOT gain.** It requires packages on disk before serving and about 10^3 or more requests per process; at 300 requests AOT only matches eager (0.985). The build is excluded from the ratios and pays only when shared across processes.
 - **Bounded set.** It saves build time at 10^3 requests; it is not faster than the full set.
 - **Memory cap.** Bit-identity under a binding memory cap is not established; the bit-identical runs did not reach the cap.
@@ -124,6 +124,9 @@ Within our search, no prior work does all three of the following for a mixed-sha
   - `results/S4X/ceiling/ceiling_accounting.csv`
   - Nsight kernel traces (CSV): `results/S5/profiling_traces/`
 - **Online cache:** `results/S3/sim_eval/h4_verdict.json`
+- **Oracle bound:** `results/S5/oracle_bound/` (script `code/scripts/oracle_upper_bound_S5.py`)
+- **Queueing replay:** `results/S5/queueing/` (`python -m p24.paper.queueing_replay`)
+- **H200 runs:** `results/S4/h200/`, `results/S4X/X7/`
 - **Real replays:**
   - `results/S4X/x5/verdict/`
   - `results/S4X/x9/verdict/`

@@ -1,0 +1,21 @@
+X2 development block v2 - recommendation (numbers from this block only; the card sec 6 is filled by the author)
+  W (weights, torch allocated after load) = 2056.6 MB ; M_e0 = 5486.0 ; M_c1g1 (above weights and graph pool) = -2160.9 ; M_work_max = 5486.0 MB ; need = W + M_work_max = 7542.6 MB
+  capped E0 probe at C0=14336: status ok
+  delta: dev max 1589.8 MB (from ours_cap_nogc) -> frozen delta = 1718 MB (+128); steady medians [891.7999999999993, 1377.7999999999993]; processes 17
+  g: selected 0.8  g=0.6: ok=True mean time ratio 1.0000; g=0.8: ok=True mean time ratio 0.9999
+  margin (trials at the middle C): selected 0.0  table m=0@C16384: pass=1 []
+  C selection (rule: smallest eligible C where Ours AND B4 both: NVML peak <= C+delta, 0 crashes, time ratio capped/uncapped <= 1.02; none -> 18432 + NONE_PASSED)
+   C=14336  eligible(C>=need)=True  B_pool(formula)=6565.1  -> PASS
+      Ours: peak 15584 (limit 16054) ratio 1.0032 capture_failed 0 denied 0 cap acts (uncapped peak 20378) True | tier-changed requests 0 (hashed 0) same-tier hashes equal 34/36 -> pass
+      B4  : peak 15574 (limit 16054) ratio 1.0051 capture_failed 0 denied 171 cap acts (uncapped peak 21134) True | tier-changed requests 0 (hashed 0) same-tier hashes equal 32/36 -> pass
+   C=16384  eligible(C>=need)=True  B_pool(formula)=6565.1  -> PASS
+      Ours: peak 17270 (limit 18102) ratio 1.0005 capture_failed 0 denied 0 cap acts (uncapped peak 20378) True | tier-changed requests 0 (hashed 0) same-tier hashes equal 36/36 -> pass
+      B4  : peak 17594 (limit 18102) ratio 1.0003 capture_failed 0 denied 171 cap acts (uncapped peak 21134) True | tier-changed requests 0 (hashed 0) same-tier hashes equal 36/36 -> pass
+   C=18432  eligible(C>=need)=True  B_pool(formula)=6565.1  -> PASS
+      Ours: peak 17678 (limit 20150) ratio 1.0012 capture_failed 0 denied 0 cap acts (uncapped peak 20378) True | tier-changed requests 0 (hashed 0) same-tier hashes equal 36/36 -> pass
+      B4  : peak 17356 (limit 20150) ratio 1.0008 capture_failed 0 denied 171 cap acts (uncapped peak 21134) True | tier-changed requests 0 (hashed 0) same-tier hashes equal 36/36 -> pass
+  B_pool at the selected C (C - W - M_work - margin, capped at the default tier 6565.1) = 6565.1 MB (raw 6793.39)
+    FLAG B_pool capped at the default tier (decisions identical to the uncapped arm)
+  determinism control (Ours uncapped, run twice): 36/36 hashes equal, 0 differ, service time of the repeat / first = 1.0006
+  crashes: none
+C=14336 delta=1718 g=0.8 margin=0 B_pool=6565.1

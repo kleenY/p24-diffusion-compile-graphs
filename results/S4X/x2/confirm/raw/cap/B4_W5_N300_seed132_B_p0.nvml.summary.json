@@ -1,0 +1,29 @@
+{
+ "n_samples": 1571,
+ "t0": null,
+ "t1": null,
+ "n_pre_samples": 0,
+ "baseline_used_mb": null,
+ "peak_used_mb": 16579.6,
+ "peak_t_unix": 1795175057.752,
+ "peak_t_rel_s": 12.650000095367432,
+ "median_used_mb": 15377.6,
+ "p95_used_mb": 15569.6,
+ "min_used_mb": 377.2,
+ "first_used_mb": 377.2,
+ "last_used_mb": 377.2,
+ "duration_s": 78.5,
+ "achieved_hz": 20.0,
+ "max_gap_s": 0.05200004577636719,
+ "median_gap_s": 0.04999995231628418,
+ "per_pid_peak_mb": {
+  "11429": 15186.0
+ },
+ "backend": "ctypes-nvml",
+ "uuid": "GPU-<uuid>",
+ "requested_hz": 20.0,
+ "n_errors": 0,
+ "total_mb": 24564.0,
+ "csv": "<REPO>/results/S4X/x2/confirm/raw/cap/B4_W5_N300_seed132_B_p0.nvml.csv",
+ "pid": 11409
+}

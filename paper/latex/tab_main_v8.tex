@@ -5,10 +5,10 @@
 % results/S5/paper_v8/policy_ablation.csv (ablation seconds / B0 2111.18 s; macros NTabAbl*).  Peak memory in the caption:
 % results/S4X/x9 verdict (MiB): B0 12754, B1 9130, Ours 20540 (graph pool 6408), AOT 9902.
 \begin{table}[t]
-\caption{Service time relative to eager (B0) at $N$ requests per process, all per-process one-time costs charged (AOT: build excluded). Simulated: W2, 10 held-out seeds, initial simulator ($^{\dagger}$revised, seeds 140--149). Real: fresh streams, three processes per arm; disk $10^3$ averages W2, W3, W5 (AOT-K: W2, W5).}
+\caption{Service time relative to eager (B0); lower is better.}
 \label{tab:main}
 \centering\footnotesize
-\setlength{\tabcolsep}{2.4pt}
+\setlength{\tabcolsep}{2.15pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
  & \multicolumn{3}{c}{Simulated (W2)} & \multicolumn{3}{c}{Real replays}\\
@@ -17,21 +17,23 @@
 Method & $10^3$ & $10^4$ & $10^4$ & $10^3$ & $10^4$ & $10^3$\\
 \midrule
 % src: results/S5/paper_v8/main_comparison.csv (B6 0.93846, B7 0.93649 at disk 10^4 before rounding)
-Compile on first use (B1)   & 1.442 & 0.898 & 1.254 & --    & 0.902 & 4.444\\
+Compile on first use (B1)   & 1.442 & \textbf{0.898} & 1.254 & --    & \textbf{0.902} & 4.444\\
 Dynamic shapes (B2)         & 1.201 & 0.944 & 1.004 & --    & --    & --\\
 Reduce-overhead (B3)        & 1.082 & 0.967 & 1.032 & --    & --    & --\\
 Capture on first use (B4)   & 0.998 & 0.994 & 0.994 & --    & --    & --\\
 LRU graph cache (B5)        & 0.997 & 1.340 & 1.491 & --    & --    & --\\
 Static buckets (B6)         & 1.073 & 0.938 & 1.024 & --    & --    & --\\
 Offline knapsack (B7)       & 0.997 & 0.936 & 0.991 & --    & --    & --\\
-Ours (online cache)         & 0.995 & 0.937 & 0.992 & 0.999 & 0.942 & 0.997\\
+Online bucket cache (Ours)  & 0.995 & 0.937 & \textbf{0.992} & 0.999 & 0.942 & \textbf{0.997}\\
 \midrule
 AOT-all (32 packages)       & 0.886$^{\dagger}$ & 0.843$^{\dagger}$ & -- & 0.890 & 0.845 & --\\
 AOT-K ($K{=}15$)            & 0.889$^{\dagger}$ & 0.874$^{\dagger}$ & -- & 0.894 & -- & --\\
 \midrule
 % src: results/S5/paper_v8/policy_ablation.csv (W2; seconds / 2111.18)
-\multicolumn{7}{@{}l@{}}{\emph{Ablations of Ours} (simulated, disk, $10^4$; full 0.937): no prior 0.941;}\\
-\multicolumn{7}{@{}l@{}}{no C mode 0.947; $M{=}2.2$\,GiB 0.940; $\alpha{=}0.5$ 0.918; $\alpha{=}2$ 0.939.}\\
+\emph{Ablations of Ours} & {\scriptsize full} & {\scriptsize $-$prior} & {\scriptsize $-$C} & {\scriptsize small $M$} & {\scriptsize $\alpha{=}.5$} & {\scriptsize $\alpha{=}2$}\\
+{\scriptsize sim.\ W2, disk, $10^4$} & 0.937 & 0.941 & 0.947 & 0.940 & 0.918 & 0.939\\
 \bottomrule
 \end{tabular}
+\par\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize\raggedright $N$: requests per process; all per-process one-time costs charged (AOT: build excluded); bold: best online method, if faster on most seeds (B7, AOT: offline references). Simulated: W2, 10 held-out seeds, initial simulator ($^{\dagger}$revised, seeds 140--149), which over-predicted B1 (up to \NRealMaxErrPct\% at $N{=}300$, Sec.~\ref{sec:res-error}), favoring Ours. Real: fresh streams, three processes per arm; disk $10^3$ averages W2, W3, W5 (AOT-K: W2, W5). Ablations: $-$prior/$-$C without the prior / mode C; small $M$: 2.2\,GiB.}
 \end{table}

@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[4]
 SHIPPED = ROOT / "paper/latex/figs_v8"
 # script -> figure names it writes (pdf + png each)
 FIGURES = {
-    "fig_framework": ["fig_framework_col", "fig_framework_full"],
+    "fig_framework": ["fig_framework_col"],
     "fig_cost_v8": ["fig_cost"],
     "fig_kernels_v8": ["fig_kernels"],
     "fig_policy_v8": ["fig_policy"],

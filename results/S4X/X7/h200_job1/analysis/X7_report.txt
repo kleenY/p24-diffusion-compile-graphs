@@ -1,0 +1,137 @@
+S4-X X7 H200 job 1 analysis (criteria and conventions as stated in the header comment of the analysis script; unit of analysis = process)
+Data: x7a processes 40; x7b main-table processes 126; anchor processes 6; original job (reference) processes 40
+
+== Run and environment disclosure
+stage_status: 28 entries, 1 with non-zero rc  -> t0:4_smoke_port rc=1
+  task 0: CPUTot=64 CPUAlloc=36 OverSubscribe=OK
+  task 1: CPUTot=64 CPUAlloc=52 OverSubscribe=OK
+  task 2: CPUTot=64 CPUAlloc=38 OverSubscribe=OK
+  node-local disk, task 0: fs_type=xfs
+  node-local disk, task 1: fs_type=xfs
+  node-local disk, task 2: fs_type=xfs
+  nvidia-smi process count per process group (start/end): max 0, 34 records
+  Shared-node disclosure: OverSubscribe=OK, 8-GPU node, clocks not locked, only one GPU is guaranteed to the job (see the env files).
+
+== X7a empty-cache rerun (criterion 1: failures <= 1; criterion 2: 8 cells x 2 quantities each within +-10% of the same cell of the original job)
+Empty-cache processes 24/24 (original job 24, original failures 5); failures this time 0; disk-cache-tier processes 16 (failures 0, not judged)
+  Failed processes of the new job (empty cache): none
+  E0     512x512_b1_nocfg   ok new 3/orig 3  first request 4.43s vs 4.59s (-3.6%) within   steady state 78.72 vs 83.08 ms (-5.3%) within
+  E0     512x512_b4_cfg     ok new 3/orig 3  first request 4.51s vs 4.63s (-2.4%) within   steady state 172.22 vs 172.39 ms (-0.1%) within
+  G1     512x512_b1_nocfg   ok new 3/orig 3  first request 4.57s vs 4.67s (-2.0%) within   steady state 58.84 vs 58.86 ms (-0.0%) within
+  G1     512x512_b4_cfg     ok new 3/orig 3  first request 4.82s vs 4.91s (-1.9%) within   steady state 163.71 vs 162.92 ms (+0.5%) within
+  C1     512x512_b1_nocfg   ok new 3/orig 2  first request 58.70s vs 78.28s (-25.0%) outside   steady state 40.56 vs 44.19 ms (-8.2%) within
+  C1     512x512_b4_cfg     ok new 3/orig 2  first request 66.22s vs 82.80s (-20.0%) outside   steady state 118.94 vs 118.33 ms (+0.5%) within
+  C1+G1  512x512_b1_nocfg   ok new 3/orig 2  first request 58.20s vs 76.14s (-23.6%) outside   steady state 30.17 vs 30.25 ms (-0.3%) within
+  C1+G1  512x512_b4_cfg     ok new 3/orig 1  first request 66.61s vs 82.31s (-19.1%) outside   steady state 114.39 vs 113.04 ms (+1.2%) within
+X7a verdict: FAIL -- criterion 1 met, criterion 2 not met: the failures disappeared, but first-request or steady-state times changed with the cache location, so the original criterion is not met
+
+== X7b new-cell cost table (predictions from X7b_predictions_v1.csv; R1 judged, R2 reported only)
+Valid cells x arms 42/42; missing: none
+Extra-round processes (p>=3): 0; failed processes (all): 0; processes with node load > 0.75 x cores: 0
+
+-- (1) Steady-state ratios: R1 prediction vs measurement (descriptive; usability line: pooled median absolute relative error <= 15%)
+  512x512_b2_nocfg   C1+G1/E0 measured 0.486 predicted 0.465 (-4.3%)  G1/E0 measured 0.864 predicted 0.791 (-8.4%)
+  512x512_b3_nocfg   C1+G1/E0 measured 0.584 predicted 0.534 (-8.5%)  G1/E0 measured 0.935 predicted 0.847 (-9.3%)
+  512x512_b4_nocfg   C1+G1/E0 measured 0.612 predicted 0.583 (-4.9%)  G1/E0 measured 0.944 predicted 0.887 (-6.1%)
+  512x512_b1_cfg     C1+G1/E0 measured 0.446 predicted 0.422 (-5.4%)  G1/E0 measured 0.834 predicted 0.756 (-9.3%)
+  512x512_b2_cfg     C1+G1/E0 measured 0.548 predicted 0.531 (-3.1%)  G1/E0 measured 0.917 predicted 0.845 (-7.8%)
+  512x512_b3_cfg     C1+G1/E0 measured 0.614 predicted 0.603 (-1.7%)  G1/E0 measured 0.939 predicted 0.904 (-3.7%)
+  768x768_b1_nocfg   C1+G1/E0 measured 0.522 predicted 0.517 (-0.9%)  G1/E0 measured 0.946 predicted 0.833 (-11.9%)
+  768x768_b2_nocfg   C1+G1/E0 measured 0.607 predicted 0.639 (+5.2%)  G1/E0 measured 0.961 predicted 0.933 (-2.9%)
+  768x768_b3_nocfg   C1+G1/E0 measured 0.667 predicted 0.705 (+5.7%)  G1/E0 measured 0.971 predicted 0.987 (+1.7%)
+  768x768_b4_nocfg   C1+G1/E0 measured 0.698 predicted 0.747 (+7.1%)  G1/E0 measured 0.974 predicted 1.021 (+4.9%)
+  768x768_b1_cfg     C1+G1/E0 measured 0.557 predicted 0.592 (+6.2%)  G1/E0 measured 0.942 predicted 0.895 (-5.1%)
+  768x768_b2_cfg     C1+G1/E0 measured 0.654 predicted 0.710 (+8.5%)  G1/E0 measured 0.962 predicted 0.991 (+3.0%)
+  768x768_b3_cfg     C1+G1/E0 measured 0.708 predicted 0.767 (+8.3%)  G1/E0 measured 0.973 predicted 1.038 (+6.7%)
+  768x768_b4_cfg     C1+G1/E0 measured 0.740 predicted 0.800 (+8.2%)  G1/E0 measured 0.981 predicted 1.065 (+8.6%)
+  Pooled median absolute relative error 5.9% (C1+G1/E0 5.6%, G1/E0 6.4%) -> rule usable (descriptive, not part of the overall verdict)
+
+-- (2) Padding sign [all processes]: E0(b) - C1+G1(b') > 0 counts as "true" (ms)
+  #1       (512, 2, 0)→4: E0 93.1 C1+G1' 77.6 diff +15.5ms CI[+13.7,+18.6]  measured true R1 predicts true hit | R2 predicts true hit | 4090 false
+  #2       (512, 3, 0)→4: E0 109.9 C1+G1' 77.6 diff +32.2ms CI[+32.2,+32.3]  measured true R1 predicts true hit | R2 predicts true hit | 4090 false
+  #3       (512, 1, 1)→2: E0 83.4 C1+G1' 59.9 diff +23.5ms CI[+22.3,+23.8]  measured true R1 predicts true hit | R2 predicts true hit | 4090 false
+  #4       (768, 1, 0)→2: E0 115.7 C1+G1' 103.7 diff +12.0ms CI[+11.8,+12.2]  measured true R1 predicts true hit | R2 predicts true hit | 4090 false
+  #5       (768, 2, 0)→4: E0 170.8 C1+G1' 191.0 diff -20.2ms CI[-20.7,-19.5]  measured false R1 predicts false hit | R2 predicts true miss (borderline) | 4090 false
+  #6       (768, 3, 0)→4: E0 218.9 C1+G1' 191.0 diff +27.9ms CI[+27.5,+28.8]  measured true R1 predicts true hit | R2 predicts true hit | 4090 false
+  #7       (768, 1, 1)→2: E0 147.2 C1+G1' 149.9 diff -2.7ms CI[-2.8,-1.8]  measured false R1 predicts false hit | R2 predicts true miss (borderline) | 4090 false
+  #8       (768, 2, 1)→4: E0 229.2 C1+G1' 286.2 diff -56.9ms CI[-57.4,-56.1]  measured false R1 predicts false hit | R2 predicts false hit | 4090 false
+  #9       (768, 3, 1)→4: E0 305.2 C1+G1' 286.2 diff +19.1ms CI[+18.7,+20.2]  measured true R1 predicts false miss | R2 predicts true hit (borderline) | 4090 false
+  J1: valid 9/9, hits 8 -> PASS (requires hit rate >= 80%, valid >= 7)
+  J2: #2 CI[+32.2,+32.3]ms; #3 CI[+22.3,+23.8]ms -> PASS
+  Padding verdict = PASS
+
+-- Descriptive combinations (use cells of the original job already seen, across jobs; not judged)
+  D1 (512, 1, 0)→2: E0 83.1(orig) C1+G1' 45.2(x7) diff +37.8 ms measured true
+  D2 (512, 2, 1)→4: E0 109.2(x7) C1+G1' 113.0(orig) diff -3.8 ms measured false
+  D3 (512, 3, 1)→4: E0 142.1(x7) C1+G1' 113.0(orig) diff +29.1 ms measured true
+
+-- (3) Break-even request count n* [all processes]: H200 measured vs 4090 same cell (each platform computed on its own, dimensionless)
+  512x512_b2_nocfg   H200 n*=  567 4090 n*=220  H200>4090=yes (predicted n*=346)
+  512x512_b3_nocfg   H200 n*=  571 4090 n*=171  H200>4090=yes (predicted n*=329)
+  512x512_b4_nocfg   H200 n*=  540 4090 n*=151  H200>4090=yes (predicted n*=340)
+  512x512_b1_cfg     H200 n*=  589 4090 n*=281  H200>4090=yes (predicted n*=357)
+  512x512_b2_cfg     H200 n*=  490 4090 n*=181  H200>4090=yes (predicted n*=350)
+  512x512_b3_cfg     H200 n*=  479 4090 n*=130  H200>4090=yes (predicted n*=332)
+  768x768_b1_nocfg   H200 n*=  375 4090 n*=182  H200>4090=yes (predicted n*=350)
+  768x768_b2_nocfg   H200 n*=  283 4090 n*=135  H200>4090=yes (predicted n*=347)
+  768x768_b3_nocfg   H200 n*=  262 4090 n*=122  H200>4090=yes (predicted n*=339)
+  768x768_b4_nocfg   H200 n*=  259 4090 n*=112  H200>4090=yes (predicted n*=331)
+  768x768_b1_cfg     H200 n*=  309 4090 n*=153  H200>4090=yes (predicted n*=350)
+  768x768_b2_cfg     H200 n*=  254 4090 n*=117  H200>4090=yes (predicted n*=331)
+  768x768_b3_cfg     H200 n*=  248 4090 n*=99  H200>4090=yes (predicted n*=313)
+  768x768_b4_cfg     H200 n*=  217 4090 n*=86  H200>4090=yes (predicted n*=297)
+  J3: valid 14/14, hits 14 (100%) -> PASS (requires >= 75%)
+
+  R2 sensitivity (reported only): R2 hits 7/9 of the combinations; borderline combinations (R1 and R2 differ in sign): #5 (measured false), #7 (measured false), #9 (measured true)
+  J3 caveat: CPU contention on a shared node raises the first request and makes J3 easier to meet; when J3 holds, the load records above must be reported with it. The 4090 value for 768^2, batch 3 is interpolated.
+
+-- Load sensitivity: J1-J3 recomputed after removing processes with load1 > 0.75 x node cores (0 processes; threshold task 0 = 48, task 1 = 48, task 2 = 48)
+  After removal: J1=PASS(8/9) J2=PASS J3=PASS(14/14) padding verdict=PASS; all processes: J1=PASS J2=PASS J3=PASS
+  No flip (the verdicts are not sensitive to node load)
+
+== Empty-cache anchor (768^2, batch 1 without CFG and batch 4 with CFG; C1+G1; cache on node-local disk; first request only, not judged)
+  768x768_b1_nocfg: processes 3, ok 3  first request median 61.2s range [60.7,63.0]
+  768x768_b4_cfg: processes 3, ok 3  first request median 68.7s range [67.0,69.2]
+
+== Port smoke test (S1-S3; preparation for job 2, effect not judged)
+  smoke_status: S1 rc=0; S2 rc=1; S3 rc=1
+  --- S1_summary.txt
+    hardcoded hits: 153 in 84 files
+    {"step": "s1", "smi_used_mb": NaN, "dev_used_mb": 526.875, "smi_nan": true, "pass": true}
+    serve_trace_S4P_v2 --dry-run rc=0
+  --- S2_summary.txt
+    S2 build wall_s=171 pkg_bytes=8192
+    {"step": "s2", "status": "fail", "comps": {"unet": "fail", "vae": "fail", "te": "fail"}, "total_s": 115.57070691976696, "build_s_sum_comps": 7.132247691974044, "pass": false}
+  --- S3_summary.txt
+    S3 skipped: S2 did not pass
+  --- port_candidates.txt
+    # Files with a hard-coded 4090 UUID / absolute data path / taskset (hit counts). If job 2 uses one of these code paths, a separate H200 version of the file is needed; frozen files stay unchanged
+          7 ./scripts/run_probe_tier_async_real_S4P.sh
+          5 ./scripts/window_S2_1.sh
+          5 ./scripts/reproduce_quick_S4.py
+          4 ./scripts/window_B.sh
+          3 ./scripts/window_S4P_B.sh
+          3 ./scripts/window_S4P_A.sh
+          3 ./scripts/window_S3_X.sh
+          3 ./scripts/window_S3_B.sh
+          3 ./scripts/window_S3_A.sh
+          3 ./scripts/window_S2_2.sh
+          3 ./scripts/window_A2.sh
+          3 ./scripts/smoke_equiv_gpu_S4.sh
+          3 ./scripts/run_probe_async_real_S4P.sh
+  Smoke verdict: not passed -> job 2 (X7c) postponed (conditional item)
+
+== Summary
+  X7a                       FAIL           criterion 1 met, criterion 2 not met: failures eliminated, but first-request or steady-state times changed with the cache location; not met by the original criterion
+  (1) steady-state ratio (descriptive)   rule usable           pooled median abs rel err 5.9%
+  J1             all processes       PASS           hits 8/9
+  J2             all processes       PASS           
+  J3             all processes       PASS           hits 14/14
+  padding verdict           all processes       PASS           
+  J1             high load removed      PASS           hits 8/9
+  J2             high load removed      PASS           
+  J3             high load removed      PASS           hits 14/14
+  padding verdict           high load removed      PASS           
+  load sensitivity                      NOT_SENSITIVE  
+  port smoke test                      FAIL           
+Disclosure: 4090 numbers appear only in the reference/prediction columns; no absolute H200-to-4090 time ratio is computed; failed items are reported as they are and the rule is not changed and re-evaluated; the new cells do not repeat the equivalence check (listed as a limitation).

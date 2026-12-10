@@ -1,0 +1,65 @@
+X7c analysis (criteria H1 / H2 as stated in the header comment of the analysis script; T = process service_s, cell value = median of 3 processes)
+Replay processes 18, ok 18; not ok: none
+
+== Environment and validity
+  task 0: CPUTot=64 CPUAlloc=44 OverSubscribe=OK
+  task 1: CPUTot=64 CPUAlloc=40 OverSubscribe=OK
+  GPU: NVIDIA H200, driver 580.95.05, 143771 MiB (both tasks) -> V3 passed
+  Prediction precedes the first replay process: prediction generated 2026-11-21T00:26:38 < first replay process meta time 2026-11-21T00:26:47: yes; stage order (predict before replay) True; prediction file hash unchanged True -> V2 passed
+  Judged cells valid (N=1000: B0 and B1-AOT each with >= 2 ok processes): True; ok processes per cell: N1000/B0=3, N1000/B1=3, N1000/B1-AOT=3, N300/B0=3, N300/B1=3, N300/B1-AOT=3
+  Load threshold 0.75 x 64 = 48; replay processes above the threshold: 0
+  prewarm processes: 31; with non-zero rc: 0
+  measure processes: 42; with non-zero rc: 0
+  replay processes: 18; with non-zero rc: 0
+
+== T per cell (seconds; median [min, max]; n_ok) and prediction
+  N1000  B0      T_real 174.79 [174.13, 176.80] n=3   T_pred 172.13   error |real-pred|/real 1.5 %  (sign pred-real -1.5 %)
+  N1000  B1      T_real 302.42 [300.00, 303.11] n=3   T_pred 297.03   error |real-pred|/real 1.8 %  (sign pred-real -1.8 %)
+  N1000  B1-AOT  T_real 132.79 [132.44, 135.46] n=3   T_pred 130.28   error |real-pred|/real 1.9 %  (sign pred-real -1.9 %)
+  N300   B0      T_real 94.42 [94.24, 94.51] n=3   T_pred 97.76   error |real-pred|/real 3.5 %  (sign pred-real +3.5 %)
+  N300   B1      T_real 252.97 [252.79, 256.65] n=3   T_pred 254.44   error |real-pred|/real 0.6 %  (sign pred-real +0.6 %)
+  N300   B1-AOT  T_real 84.52 [84.43, 84.54] n=3   T_pred 87.72   error |real-pred|/real 3.8 %  (sign pred-real +3.8 %)
+
+== Verdict (N=1000, W2 seed 130)
+  H1: T(B1-AOT)/T(B0) = 0.7597  (<= 0.9) -> met
+  H2: B0 error 1.52 %, B1-AOT error 1.89 %  (each <= 5 %) -> met
+  Overall verdict: SUPPORTED
+  Load sensitivity: not applicable (no process above the threshold)
+
+== Reported only, not judged
+  N1000: T(B1-AOT)/T(B0) = 0.7597; T(B1-AOT)/T(B1) = 0.4391; error B0 1.5 % B1 1.8 % B1-AOT 1.9 %
+  N300: T(B1-AOT)/T(B0) = 0.8951; T(B1-AOT)/T(B1) = 0.3341; error B0 3.5 % B1 0.6 % B1-AOT 3.8 %
+  Offline package build wall-clock: 30 packages built, total 3558 s (59.3 min), median per package 117.7 s; fallback (no package) list ['512x512x3x0']
+  N1000: shapes with a package used by this stream: 29, build wall-clock total 3440 s; including-build convention [Σb + T(B1-AOT)]/T(B0) = 20.443 (empty-cache upper bound, nothing shared between shapes)
+  N300: shapes with a package used by this stream: 29, build wall-clock total 3443 s; including-build convention [Σb + T(B1-AOT)]/T(B0) = 37.356 (empty-cache upper bound, nothing shared between shapes)
+
+== Flags (verdict unchanged)
+  AOT processes with compile events / Inductor cache files / package manifest mismatch: 0
+  Processes with pinned_fallback_count > 0: 0
+  N1000: B1-AOT fallback (eager) request share, mean 4.1 % (> 3 % is a validity flag; judged as usual); fallback shapes ['512x512x3x0']
+  N300: B1-AOT fallback (eager) request share, mean 3.3 % (> 3 % is a validity flag; judged as usual); fallback shapes ['512x512x3x0']
+  Cost table: rows 92, per arm {'E0': 31, 'C1': 31, 'AOT': 30}; missing rows []; 1 warning; table hash c0c1fc4ed728e8e0
+    Warning: E0: 25 shapes without a new-process observation got cold = inproc + delta_cold (1.0422 s, median over 6 shapes)
+  Cost-table measurement processes with load1 above the threshold 48 (first-row statistic of the E0/C1 csv): 0
+
+== Per-process details
+  N1000  B0      p0 ok  T=174.79 excl_input=170.16 load=5.0 t=2026-11-21T00:26:47
+  N1000  B0      p1 ok  T=176.80 excl_input=172.13 load=4.5 t=2026-11-21T00:53:26
+  N1000  B0      p2 ok  T=174.13 excl_input=169.50 load=5.4 t=2026-11-21T01:07:06
+  N1000  B1      p0 ok  T=300.00 excl_input=295.25 load=4.2 t=2026-11-21T00:29:53
+  N1000  B1      p1 ok  T=302.42 excl_input=297.67 load=4.8 t=2026-11-21T00:45:30
+  N1000  B1      p2 ok  T=303.11 excl_input=298.39 load=6.0 t=2026-11-21T01:10:14
+  N1000  B1-AOT  p0 ok  T=132.79 excl_input=128.14 load=4.2 t=2026-11-21T00:35:11
+  N1000  B1-AOT  p1 ok  T=135.46 excl_input=130.74 load=4.3 t=2026-11-21T00:50:49
+  N1000  B1-AOT  p2 ok  T=132.44 excl_input=127.80 load=5.3 t=2026-11-21T01:04:41
+  N300   B0      p0 ok  T=94.51 excl_input=93.05 load=4.4 t=2026-11-21T00:37:37
+  N300   B0      p1 ok  T=94.24 excl_input=92.77 load=4.2 t=2026-11-21T01:02:53
+  N300   B0      p2 ok  T=94.42 excl_input=92.96 load=6.3 t=2026-11-21T01:17:22
+  N300   B1      p0 ok  T=252.97 excl_input=251.48 load=4.3 t=2026-11-21T00:39:24
+  N300   B1      p1 ok  T=252.79 excl_input=251.30 load=4.4 t=2026-11-21T00:56:43
+  N300   B1      p2 ok  T=256.65 excl_input=254.07 load=6.7 t=2026-11-21T01:19:14
+  N300   B1-AOT  p0 ok  T=84.52 excl_input=83.04 load=4.7 t=2026-11-21T00:43:54
+  N300   B1-AOT  p1 ok  T=84.54 excl_input=83.05 load=5.1 t=2026-11-21T01:01:17
+  N300   B1-AOT  p2 ok  T=84.43 excl_input=82.96 load=6.9 t=2026-11-21T01:15:41
+
+Note: not pooled with the 4090; the criteria are those of the header comment of the analysis script and were fixed before the data were seen; if a criterion fails, which one and the values are reported as they are, without changing the criterion or re-fitting the rule.

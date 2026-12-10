@@ -36,7 +36,7 @@ CLASSES = [("large", ("conv", "gemm", "attention"), "Large operators", "#BBBBBB"
            ("norm", ("norm_reduce",), "Normalization", sv.OI["sky"], None),
            ("elem", ("elementwise_copy",), "Element-wise / copy", sv.OI["green"], "////"),
            ("triton", ("triton_fused",), "Triton-fused", sv.OI["blue"], None),
-           ("other", ("other",), "Other", "white", "xxxx")]
+           ("other", ("other",), "Other", "#555555", None)]          # solid dark grey (was white with light "xxxx" hatching: too faint for a 1-2 % slice)
 
 
 def load_summ():

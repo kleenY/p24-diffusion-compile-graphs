@@ -1,0 +1,63 @@
+X2b diagnostic probe report (exploratory, not a verdict; the original X2 verdict is unchanged)  2026-11-20 22:15-22:30, GPU0 exclusive, processes run serially, about 20 s per cell (first 31 requests) / about 75 s (all 300 requests)
+
+[Subject] X2 confirmation stream, seed 132, stream W5, arm B4. The same command line as in X2 (as assembled by x2_run_proc in run_capped_S4X_X2.sh) was reused; only the following was changed: the trace (first 31 lines of the original trace = requests 0..30), --hash-all (every request is hashed), a thin wrapper serve_probe_S4X_X2b.py (identical to the original process when its environment variables are unset), and taskset 0-7 + nice 10.
+  capped cell   = PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.8 + --mem-cap-mb 16384 + --mem-budget-mb 6565.1 (same as the capped X2 processes)
+  uncapped cell = no allocator configuration, default exclusive limit 23552 MB, same B_pool (same as the uncapped X2 processes)
+
+[Conclusions]
+1. Group a (default settings) reproduces the difference: among requests 0..30 only request 30 (768x768, batch 4, with CFG, eager tier) has different output hashes with and without the cap; the other 30 are bit-identical. The 31 hashes of the capped cell equal the hashes at the same positions of the original capped X2 confirmation process (31/31), and the uncapped cell likewise (31/31) -> the replay is deterministic and reproduces the original phenomenon.
+2. The mechanism was measured directly (allocator OOM observer, cell g): the capped cell has 29 allocator OOMs inside request 30 (all at call_no=30, 0 in the other requests); every failed request asks for 2306 MiB, the call stack is torch.nn.Conv2d.forward (the cuDNN convolution workspace), and the device usage is already 16384 MB (= the cap). The failed cuDNN workspace request is caught by the framework, which switches to the next convolution implementation ("plan"), so the numerics differ slightly. The uncapped cell has 0 OOMs and uses the implementation with the 2306 MiB workspace.
+3. Settings with bit-identical outputs with and without the cap for the 31 requests (and for all 300 requests): setting the allocator to PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True (with or without garbage_collection_threshold:0.8; both work). Then the capped cell has 0 OOMs and the uncapped cell also has 0 OOMs.
+   - first 31 requests: cap+expandable(+GC0.8) and uncap+expandable(+GC0.8) agree 31/31;
+   - all 300 requests (additional check, one process per cell): cap+expandable+GC0.8 agrees with the default uncapped run 300/300 bit-identically, with 0 OOMs in the capped cell; the capped cell with the original X2 recipe (reference) agrees 299/300, the difference being request 30 again.
+4. Whether the uncapped outputs under this setting differ from the default setting: only the memory use differs, not the outputs. The 31 outputs of uncap+expandable(+GC) equal the default uncapped ones 31/31 (and the full-300 cap+expandable+GC0.8 run equals the default uncapped run 300/300, i.e. the same outputs). Adopting the setting therefore does not require redoing the existing equivalence results (at least on this stream, W5/B4/seed 132; other arms/streams were not tested). Side effect: expandable segments lower the allocator peak reserved memory from 21204 MB to 12434 MB (uncapped), so the memory figures (M1/M2) of X2 change accordingly; if the setting is adopted, the memory measurements must be repeated.
+5. Settings that did not fix it: b (CUBLAS_WORKSPACE_CONFIG=:4096:8), c (CUDNN_CONV_WSCAP_DBG=1024), d (b+c), e (cudnn.benchmark=False + deterministic=True, one alternative to c) all still give 30/31, request 30 still differs, and the OOMs remain 29. c is in fact ineffective: CUDNN_CONV_WSCAP_DBG=1 (c0, limiting the workspace to 1 MiB, which should change the implementation and the memory if it took effect) gives outputs and peak memory identical to the default -> the cuDNN 9.10.02 of this machine (torch 2.9.1+cu126, using the v8 API) does not recognise this variable; hence c and d reduce to b / the default.
+6. A further separating result: only the combination "cap + GC threshold 0.8" triggers it; cap 16384 without GC (a_capnogc) agrees 31/31 (0 OOMs, but the allocator peak of 15958 MB leaves only about 426 MB below the cap, a very small margin; the full 300 requests were not tested, so this cannot be called robust); no cap but GC0.8 (a_uncapgc) agrees 31/31 with 0 OOMs.
+
+[Agreement table (reference = the 31 hashes of the default uncapped cell a_uncap)]
+cell (label_mode)    OOMs  retries  allocator peak reserved (MB)  device used at end (MB, total-free)  same as a_uncap among 31
+a_cap                29    29       15354   15213   30/31 (request 30 differs)
+a_capnogc             0     2       15958   16837   31/31
+a_uncap               0     0       21204   22083   31/31 (reference)
+a_uncapgc             0     0       19714   20593   31/31
+b_cap                29    29       14856   15317   30/31
+b_uncap               0     0       21284   22187   31/31
+c_cap                29    29       15354   15213   30/31
+c_uncap               0     0       21204   22083   31/31
+c0_uncap (WSCAP=1)    0     0       21204   22083   31/31 (shows the variable has no effect)
+d_cap                29    29       14856   15317   30/31
+d_uncap               0     0       21284   22187   31/31
+e_cap                29    29       15354   15213   30/31
+e_uncap               0     0       21204   22083   31/31
+f_cap / f_uncap (TORCH_CUDNN_V8_API_DEBUG=1; the log contains no plan information, it only confirms that the v8 API is on and heuristic mode A)  30/31 / 31/31
+g_cap (OOM observer)  29    29       15354   15213   30/31 (the observer does not change the hashes: g_cap == a_cap)
+g_capxe               0     0       12434   13313   31/31
+g_capxegc             0     0       12434   13313   31/31
+g_uncapxe             0     0       12434   13313   31/31
+g_uncapxegc           0     0       12434   13313   31/31
+All 300 requests (W5_full300, observer g on): uncap 300/300 (reference; its 37 requests covered by the original uncapped X2 hashes agree 37/37); cap+xegc 300/300, OOM 0, peak 12434; cap (original X2 recipe) 299/300, request 30 differs, OOM 29, peak 15354. All three cells have status ok, 245/300 requests in the E0 tier, n_capture_failed=0.
+Pairing table (capped cell vs the uncapped cell with the same label):
+ X2 pairing a/b/c/d/e/f/g: 30/31 (request 30); cap+GC0.8 vs uncap+GC0.8: 30/31; cap without GC vs uncapped: 31/31; cap+xe vs uncap+xe: 31/31; cap+xe+GC0.8 vs uncap+xe+GC0.8: 31/31; cap+xe(+GC) vs default uncapped: 31/31.
+
+[Note on "device-level peak memory"] The probe did not start the NVML sampler (it is not timed and only the hashes matter). "Allocator peak reserved" in the table is the peak of torch's reserved_bytes; "device used at end" is total-free from mem_get_info (includes the CUDA context, not a peak). A separate sampler is needed for the device-level peak.
+
+[Deviations]
+- The 31-request trace (a prefix) was replayed instead of the full 300-request stream; the B4 decisions depend only on the requests that have arrived. It was verified that the 31 hashes of the capped cell and the allocator reserved sequence equal the first 31 of the original X2 process (hashes agree 31/31), so the state is equivalent.
+- Cells beyond the task specification were added: f, g (OOM observer, read-only, does not change allocation behaviour, hashes verified unchanged), capnogc, uncapgc, four expandable_segments cells, and three full-300 cells (all single-process, exploratory).
+- Variable c is ineffective, so e was used as the alternative and both are listed.
+- Step 4 of the task (placing request 30 at the start of the process) was not needed, since group a already reproduced the effect.
+
+[Failures / anomalies] No process failed (all rc=0, status ok). GPU1 was not touched; GPU0 was idle before the runs (30 MiB), MemAvailable 39-46 GB, memory-leak monitor status OK; all GPU runs 22:17-22:29, before the 00:30 deadline.
+
+[Open points (description only, no verdict)]
+- To make the same-tier requests hash-identical with and without the cap, a feasible setting is expandable_segments:True (+GC0.8); it changes the allocator peak and layout, so the X2 M1/M2 memory figures must be re-measured; this changes the recipe and must be a separate version fixed before the data are seen; this probe does not change the X2 verdict.
+- A second, independent line of evidence: the failure mechanism of the X2 M3 criterion is "cuDNN workspace allocation failure under the cap -> switch of implementation", i.e. the numerical path depends on the free-memory margin; it is not a logic error.
+
+[New files]
+ code/scripts/probe_S4X_X2b.sh                5dcdc6559517a881
+ code/scripts/serve_probe_S4X_X2b.py          f997b3e7178d325d
+ code/scripts/compare_S4X_X2b.py              af357a655f018354
+ results/S4X/x2b_probe/workload/{W5_first31,W5_only_idx30,W5_full300}_seed132_B.jsonl (the first two are the first 31 lines / the 31st line of the original trace, the third is a copy of the whole stream; the single-line idx30 version was not used)
+ results/S4X/x2b_probe/runs/<trace>/<label>_<mode>/ (per cell: csv, meta, x2hash, x2.json; the g cells also contain oomlog.jsonl)
+ results/S4X/x2b_probe/{cells_table.txt, runs/W5_first31_seed132_B/compare.txt}
+(In this repository stderr/stdout/rc and run_*.log files are not included; see STAGE_NOTES.)

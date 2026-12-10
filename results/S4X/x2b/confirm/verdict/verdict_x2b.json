@@ -1,0 +1,541 @@
+{
+ "C": 16384.0,
+ "delta": 1882.0,
+ "B_pool": 6565.1,
+ "seed": 134,
+ "limit_mb": 18266.0,
+ "verdict": "HOLDS",
+ "integrity": [],
+ "n_records": 36,
+ "cells": [
+  {
+   "stream": "W2",
+   "arm": "Ours",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18266.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    20127.6,
+    20127.6,
+    20127.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    13429.6,
+    13429.6,
+    13429.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 0,
+   "uncap_n_denied": 0,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 900,
+    "n_same_tier_equal": 900,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    69.57107494000229,
+    69.48081777700281,
+    69.46658560200012
+   ],
+   "uncap_service_s": [
+    69.58533722900029,
+    69.5478517349984,
+    69.54658225200546
+   ],
+   "time_ratio": 0.9990361462457387,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  },
+  {
+   "stream": "W2",
+   "arm": "B4",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18266.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    21175.6,
+    21175.6,
+    21175.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    13631.6,
+    13631.6,
+    13631.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 594,
+   "uncap_n_denied": 594,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 900,
+    "n_same_tier_equal": 900,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    69.4676511019934,
+    69.44742687900725,
+    69.44092451100005
+   ],
+   "uncap_service_s": [
+    69.63206527900184,
+    69.63210720800271,
+    69.59647949600185
+   ],
+   "time_ratio": 0.9973483710521184,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  },
+  {
+   "stream": "W5",
+   "arm": "Ours",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18266.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    21187.6,
+    21187.6,
+    21187.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    13451.6,
+    13451.6,
+    13451.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 0,
+   "uncap_n_denied": 0,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 900,
+    "n_same_tier_equal": 900,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    73.56469552000635,
+    73.7255644530087,
+    73.71035323600518
+   ],
+   "uncap_service_s": [
+    73.78593378599908,
+    73.81471552500443,
+    73.7329709350015
+   ],
+   "time_ratio": 0.9989756780714721,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  },
+  {
+   "stream": "W5",
+   "arm": "B4",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18266.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    20327.6,
+    20327.6,
+    20327.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    13489.6,
+    13489.6,
+    13489.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 846,
+   "uncap_n_denied": 846,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 300,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 900,
+    "n_same_tier_equal": 900,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    73.92167584400158,
+    73.84276696199959,
+    73.86309505300596
+   ],
+   "uncap_service_s": [
+    73.77857046900317,
+    74.02380846800224,
+    74.04687649499101
+   ],
+   "time_ratio": 0.997828895617202,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  }
+ ],
+ "failing_cells": [],
+ "incomplete_cells": [],
+ "not_acting_cells": [],
+ "no_power_arms": [],
+ "acts_unknown_arms": [],
+ "bound_touched": {
+  "limit_mb": 18266.0,
+  "cells": [
+   {
+    "stream": "W2",
+    "arm": "Ours",
+    "acts": true,
+    "status": "PASS",
+    "uncapxe_peaks_mb": [
+     13429.6,
+     13429.6,
+     13429.6
+    ],
+    "uncapxe_exceeds_all3": false,
+    "cap_num_ooms": 0,
+    "cap_num_alloc_retries": 0,
+    "touched": false,
+    "uncapxe_vs_uncap_hash": {
+     "n_same_tier": 900,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "pairs": 3
+    }
+   },
+   {
+    "stream": "W2",
+    "arm": "B4",
+    "acts": true,
+    "status": "PASS",
+    "uncapxe_peaks_mb": [
+     13631.6,
+     13631.6,
+     13631.6
+    ],
+    "uncapxe_exceeds_all3": false,
+    "cap_num_ooms": 0,
+    "cap_num_alloc_retries": 0,
+    "touched": false,
+    "uncapxe_vs_uncap_hash": {
+     "n_same_tier": 900,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "pairs": 3
+    }
+   },
+   {
+    "stream": "W5",
+    "arm": "Ours",
+    "acts": true,
+    "status": "PASS",
+    "uncapxe_peaks_mb": [
+     13451.6,
+     13451.6,
+     13451.6
+    ],
+    "uncapxe_exceeds_all3": false,
+    "cap_num_ooms": 0,
+    "cap_num_alloc_retries": 0,
+    "touched": false,
+    "uncapxe_vs_uncap_hash": {
+     "n_same_tier": 900,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "pairs": 3
+    }
+   },
+   {
+    "stream": "W5",
+    "arm": "B4",
+    "acts": true,
+    "status": "PASS",
+    "uncapxe_peaks_mb": [
+     13489.6,
+     13489.6,
+     13489.6
+    ],
+    "uncapxe_exceeds_all3": false,
+    "cap_num_ooms": 0,
+    "cap_num_alloc_retries": 0,
+    "touched": false,
+    "uncapxe_vs_uncap_hash": {
+     "n_same_tier": 900,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "pairs": 3
+    }
+   }
+  ],
+  "touched_any": false,
+  "rule": "touched = at least one ACTING judged cell has (uncapxe NVML peaks > C+delta in all 3 processes) or (cap processes with allocator OOMs / retries)"
+ },
+ "trigger": {
+  "cells": [
+   {
+    "stream": "W2",
+    "arm": "Ours",
+    "present": true,
+    "status": "ok",
+    "crash": false,
+    "num_ooms": 0,
+    "num_alloc_retries": 0,
+    "nvml_peak_mb": 16371.6,
+    "hash_vs_uncap_p0": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    },
+    "triggered": false,
+    "x2b_cap_cell_clean": true,
+    "repair_evidence": false
+   },
+   {
+    "stream": "W2",
+    "arm": "B4",
+    "present": true,
+    "status": "ok",
+    "crash": false,
+    "num_ooms": 29,
+    "num_alloc_retries": 29,
+    "nvml_peak_mb": 16315.6,
+    "hash_vs_uncap_p0": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 295,
+     "n_same_tier_diff": 5,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    },
+    "triggered": true,
+    "x2b_cap_cell_clean": true,
+    "repair_evidence": true
+   },
+   {
+    "stream": "W5",
+    "arm": "Ours",
+    "present": true,
+    "status": "ok",
+    "crash": false,
+    "num_ooms": 0,
+    "num_alloc_retries": 0,
+    "nvml_peak_mb": 16075.6,
+    "hash_vs_uncap_p0": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    },
+    "triggered": false,
+    "x2b_cap_cell_clean": true,
+    "repair_evidence": false
+   },
+   {
+    "stream": "W5",
+    "arm": "B4",
+    "present": true,
+    "status": "ok",
+    "crash": false,
+    "num_ooms": 0,
+    "num_alloc_retries": 0,
+    "nvml_peak_mb": 17269.6,
+    "hash_vs_uncap_p0": {
+     "n_common": 300,
+     "n_same_tier": 300,
+     "n_same_tier_equal": 300,
+     "n_same_tier_diff": 0,
+     "n_tier_changed_all": 0,
+     "same_index_set": true
+    },
+    "triggered": false,
+    "x2b_cap_cell_clean": true,
+    "repair_evidence": false
+   }
+  ],
+  "any_triggered": true,
+  "statement": "repair evidence: the original X2 recipe was triggered (allocator OOM > 0 or hash difference) in W2/B4 while the X2b recipe was clean there"
+ },
+ "report_notes": [],
+ "paper_sentence": "Switching the allocator to expandable segments removed fragmentation and lowered the whole-process peak from about 20.3 GB to 13.2 GB; the 16 GiB cap was never reached and acted only as a safety net, so outputs stayed bit-identical. When a cap actually binds a convolution workspace, cuDNN falls back to another algorithm and outputs can change (X2).",
+ "sentence_class": "holds_cap_not_touched"
+}

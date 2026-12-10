@@ -1,0 +1,28 @@
+S4-X X2b confirmation verdict   seed 134   C=16384  delta=1882  C+delta=18266 MB  B_pool=6565.1   records=36
+
+[W2/Ours] JUDGED status=PASS acts=True (uncapped reference NVML peaks 20127.6;20127.6;20127.6)
+    M1 True (cap peaks 13429.6;13429.6;13429.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 0 [uncapped: 0])
+    M3 True (same-tier equal 900/900, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 0.9990; cap 69.6;69.5;69.5 s / uncap 69.6;69.5;69.5 s)
+[W2/B4] JUDGED status=PASS acts=True (uncapped reference NVML peaks 21175.6;21175.6;21175.6)
+    M1 True (cap peaks 13631.6;13631.6;13631.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 594 [uncapped: 594])
+    M3 True (same-tier equal 900/900, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 0.9973; cap 69.5;69.4;69.4 s / uncap 69.6;69.6;69.6 s)
+[W5/Ours] JUDGED status=PASS acts=True (uncapped reference NVML peaks 21187.6;21187.6;21187.6)
+    M1 True (cap peaks 13451.6;13451.6;13451.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 0 [uncapped: 0])
+    M3 True (same-tier equal 900/900, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 0.9990; cap 73.6;73.7;73.7 s / uncap 73.8;73.8;73.7 s)
+[W5/B4] JUDGED status=PASS acts=True (uncapped reference NVML peaks 20327.6;20327.6;20327.6)
+    M1 True (cap peaks 13489.6;13489.6;13489.6)   M2 True (crash 0, crash-OOM 0; capture OOM->eager 0, recordings denied 846 [uncapped: 846])
+    M3 True (same-tier equal 900/900, diff 0; tier-changed requests 0 of all, 0 of hashed)   M4 True (ratio 0.9978; cap 73.9;73.8;73.9 s / uncap 73.8;74.0;74.0 s)
+
+failing cells: none; incomplete: none; not acting (excluded): none; arms without an acting cell: none
+BOUND TOUCHED (report; decides the sentence): False   [touched = at least one ACTING judged cell has (uncapxe NVML peaks > C+delta in all 3 processes) or (cap processes with allocator OOMs / retries)]
+    W2/Ours: uncapxe NVML peaks 13429.6;13429.6;13429.6 (all 3 > C+delta False); cap allocator OOMs 0, retries 0; touched False; uncapxe vs uncap hashes: same-tier diff 0 of 900 (3 pairs)
+    W2/B4: uncapxe NVML peaks 13631.6;13631.6;13631.6 (all 3 > C+delta False); cap allocator OOMs 0, retries 0; touched False; uncapxe vs uncap hashes: same-tier diff 0 of 900 (3 pairs)
+    W5/Ours: uncapxe NVML peaks 13451.6;13451.6;13451.6 (all 3 > C+delta False); cap allocator OOMs 0, retries 0; touched False; uncapxe vs uncap hashes: same-tier diff 0 of 900 (3 pairs)
+    W5/B4: uncapxe NVML peaks 13489.6;13489.6;13489.6 (all 3 > C+delta False); cap allocator OOMs 0, retries 0; touched False; uncapxe vs uncap hashes: same-tier diff 0 of 900 (3 pairs)
+TRIGGER / REPAIR (report only; the original X2 recipe on seed 134): repair evidence: the original X2 recipe was triggered (allocator OOM > 0 or hash difference) in W2/B4 while the X2b recipe was clean there
+    W2/Ours: status ok, allocator OOMs 0, retries 0, hash vs uncap p0 {'n_common': 300, 'n_same_tier': 300, 'n_same_tier_equal': 300, 'n_same_tier_diff': 0, 'n_tier_changed_all': 0, 'same_index_set': True}, triggered False, X2b cap cell clean True, repair evidence False
+    W2/B4: status ok, allocator OOMs 29, retries 29, hash vs uncap p0 {'n_common': 300, 'n_same_tier': 300, 'n_same_tier_equal': 295, 'n_same_tier_diff': 5, 'n_tier_changed_all': 0, 'same_index_set': True}, triggered True, X2b cap cell clean True, repair evidence True
+    W5/Ours: status ok, allocator OOMs 0, retries 0, hash vs uncap p0 {'n_common': 300, 'n_same_tier': 300, 'n_same_tier_equal': 300, 'n_same_tier_diff': 0, 'n_tier_changed_all': 0, 'same_index_set': True}, triggered False, X2b cap cell clean True, repair evidence False
+    W5/B4: status ok, allocator OOMs 0, retries 0, hash vs uncap p0 {'n_common': 300, 'n_same_tier': 300, 'n_same_tier_equal': 300, 'n_same_tier_diff': 0, 'n_tier_changed_all': 0, 'same_index_set': True}, triggered False, X2b cap cell clean True, repair evidence False
+sentence (holds_cap_not_touched): Switching the allocator to expandable segments removed fragmentation and lowered the whole-process peak from about 20.3 GB to 13.2 GB; the 16 GiB cap was never reached and acted only as a safety net, so outputs stayed bit-identical. When a cap actually binds a convolution workspace, cuDNN falls back to another algorithm and outputs can change (X2).
+X2B_VERDICT=HOLDS

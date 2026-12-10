@@ -1,0 +1,20 @@
+{
+ "tag": "Ours_W2_N300_seed0_A_mx_p0",
+ "rc": 0,
+ "t0": 1795244270.4842594,
+ "t1": 1795244344.1237652,
+ "command": "env -u PYTORCH_CUDA_ALLOC_CONF -u PYTORCH_ALLOC_CONF TORCHINDUCTOR_COMPILE_THREADS=8 P24_PINNED_FALLBACK=1 PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.8\\,expandable_segments:True P24_X2B_OOMLOG=<REPO>/results/S4X/x2b/dev/raw/Ours_enfC10240_W2_p0/Ours_W2_N300_seed0_A_mx_p0.oomlog.jsonl taskset -c 0-15 <P24_ENV>/bin/python -B -m scripts.serve_probe_S4X_X2b --hash-outputs --hash-all --trace <REPO>/results/S4X/x2/dev/workload/W2_N300_seed0_A_mx.jsonl --policy Ours --cache-mode warm --warm-root <P24_CACHE>/warm_s4p_B --params-json <REPO>/results/S3/real_validation/params_ours_flat.json --out <REPO>/results/S4X/x2b/dev/raw/Ours_enfC10240_W2_p0 --proc-id 0 --exclusive --require-idle --mem-cap-mb 10240 --mem-budget-mb 6565.1 ",
+ "variant": {
+  "OOMLOG": "1",
+  "CAP_MB": "10240",
+  "POLICY": "Ours",
+  "FORCE_TIER": "",
+  "ALLOC_CONF": "garbage_collection_threshold:0.8,expandable_segments:True",
+  "BUDGET_MB": "6565.1",
+  "TRACE": "<REPO>/results/S4X/x2/dev/workload/W2_N300_seed0_A_mx.jsonl",
+  "HASH_ALL": "1",
+  "PROC": "0",
+  "LABEL": "Ours_enfC10240_W2_p0"
+ },
+ "meta_status": "ok"
+}

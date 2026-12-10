@@ -1,0 +1,58 @@
+cells in results/S4X/x2b_probe/runs/W5_first31_seed132_B
+  a_cap          n=31 status=ok peak_reserved_mb=14344 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  a_capnogc      n=31 status=ok peak_reserved_mb=15958 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 30/31
+  a_uncap        n=31 status=ok peak_reserved_mb=21204 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  a_uncapgc      n=31 status=ok peak_reserved_mb=19714 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  b_cap          n=31 status=ok peak_reserved_mb=14424 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  b_uncap        n=31 status=ok peak_reserved_mb=21284 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  c0_uncap       n=31 status=ok peak_reserved_mb=21204 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  c_cap          n=31 status=ok peak_reserved_mb=14344 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  c_uncap        n=31 status=ok peak_reserved_mb=21204 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  d_cap          n=31 status=ok peak_reserved_mb=14424 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  d_uncap        n=31 status=ok peak_reserved_mb=21284 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  e_cap          n=31 status=ok peak_reserved_mb=14344 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  e_uncap        n=31 status=ok peak_reserved_mb=21204 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  f_cap          n=31 status=ok peak_reserved_mb=14344 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  f_uncap        n=31 status=ok peak_reserved_mb=21204 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  g_cap          n=31 status=ok peak_reserved_mb=14344 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  g_capxe        n=31 status=ok peak_reserved_mb=12434 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  g_capxegc      n=31 status=ok peak_reserved_mb=12434 tiers E0/G=28/3 non-ok=0  same-as-original-X2(cap) 31/31
+  g_uncap        n=31 status=ok peak_reserved_mb=21204 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  g_uncapxe      n=31 status=ok peak_reserved_mb=12434 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+  g_uncapxegc    n=31 status=ok peak_reserved_mb=12434 tiers E0/G=28/3 non-ok=0  same-as-original-X2(uncap) 31/31
+
+cap vs uncap pairs (cap cell vs uncap cell of the same label; X2 pairing = cap+GC0.8 vs plain uncap):
+  a: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  a: cap+GC0.8 | uncap+GC0.8                                 identical 30/31  differing idx [30]
+  a: cap no GC | plain                                       identical 31/31  differing idx []
+  b: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  c: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  d: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  e: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  f: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  g: X2 pairing (cap+GC0.8 | plain)                          identical 30/31  differing idx [30]
+  g: cap+expandable | uncap+expandable                       identical 31/31  differing idx []
+  g: cap+expandable+GC0.8 | uncap+expandable+GC0.8           identical 31/31  differing idx []
+  g: cap+expandable | plain                                  identical 31/31  differing idx []
+  g: cap+expandable+GC0.8 | plain                            identical 31/31  differing idx []
+each cell vs a_uncap (default setting, no cap):
+  a_cap         : identical 30/31  differing idx [30]
+  a_capnogc     : identical 31/31  differing idx []
+  a_uncapgc     : identical 31/31  differing idx []
+  b_cap         : identical 30/31  differing idx [30]
+  b_uncap       : identical 31/31  differing idx []
+  c0_uncap      : identical 31/31  differing idx []
+  c_cap         : identical 30/31  differing idx [30]
+  c_uncap       : identical 31/31  differing idx []
+  d_cap         : identical 30/31  differing idx [30]
+  d_uncap       : identical 31/31  differing idx []
+  e_cap         : identical 30/31  differing idx [30]
+  e_uncap       : identical 31/31  differing idx []
+  f_cap         : identical 30/31  differing idx [30]
+  f_uncap       : identical 31/31  differing idx []
+  g_cap         : identical 30/31  differing idx [30]
+  g_capxe       : identical 31/31  differing idx []
+  g_capxegc     : identical 31/31  differing idx []
+  g_uncap       : identical 31/31  differing idx []
+  g_uncapxe     : identical 31/31  differing idx []
+  g_uncapxegc   : identical 31/31  differing idx []

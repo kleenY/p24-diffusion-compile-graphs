@@ -1,0 +1,7 @@
+stream,arm,judged,status,acts,uncap_peaks_mb,limit_mb,cap_peaks_mb,M1,M2,n_crash,n_crash_oom,n_capture_failed,n_denied,uncap_n_denied,M3,n_tier_changed_all,n_tier_changed_hashed,n_same_tier,n_same_tier_equal,n_same_tier_diff,time_ratio,M4,missing,reasons
+W2,Ours,True,PASS,True,20423.6;20423.6;20423.6,18102.0,16495.6;16495.6;16495.6,True,True,0,0,0,0,0,True,0,0,96,96,0,1.0022,True,,
+W2,B4,True,PASS,True,20947.6;20947.6;20947.6,18102.0,16445.6;16445.6;16445.6,True,True,0,0,0,456,456,True,0,0,96,96,0,1.0024,True,,
+W2,B1-AOT,False,PASS,False,10667.6;10667.6;10667.6,18102.0,10667.6;10667.6;10667.6,True,True,0,0,0,0,0,True,0,0,96,96,0,1.0005,True,,
+W5,Ours,True,PASS,True,20849.6;20849.6;20849.6,18102.0,16553.6;16117.6;16553.6,True,True,0,0,0,0,0,True,0,0,111,111,0,1.0013,True,,
+W5,B4,True,FAIL,True,22429.6;22429.6;22429.6,18102.0,16579.6;16579.6;16579.6,True,True,0,0,0,735,735,False,0,0,111,108,3,1.0006,True,,M3 p0: 1 same-tier hash difference(s) | M3 p1: 1 same-tier hash difference(s) | M3 p2: 1 same-tier hash difference(s)
+W5,B1-AOT,False,PASS,False,11069.6;11069.6;11069.6,18102.0,11069.6;11069.6;11069.6,True,True,0,0,0,0,0,True,0,0,111,111,0,0.9975,True,,

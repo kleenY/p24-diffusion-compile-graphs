@@ -67,22 +67,22 @@ def make_figure():
             bx.bar(x, d["parts"][j], 0.9, bottom=bot, color=col, edgecolor="white", linewidth=0.3, zorder=3)
             bot += d["parts"][j]
         bx.bar(x, d["other"], 0.9, bottom=bot, color=OTHER_COL, edgecolor="white", linewidth=0.3, zorder=3)
-        bx.text(x, d["first"] + 0.8, f"{d['first']:.0f}", ha="center", va="bottom", fontsize=5.8, color=sv.INK2)
+        bx.text(x, d["first"] + 0.8, f"{d['first']:.0f}", ha="center", va="bottom", fontsize=6.8, color=sv.INK2)
         xt.append(x)
-        xl.append(d["tier"])
+        xl.append(d["tier"] if i % 2 == 0 else "\n" + d["tier"])      # "empty" and "disk" on two staggered rows (6.5 pt labels are wider than the bar pitch)
     bx.set_xticks(xt)
-    bx.set_xticklabels(xl, fontsize=4.9)
-    bx.tick_params(axis="x", length=0, pad=1.5)
+    bx.set_xticklabels(xl, fontsize=6.5)
+    bx.tick_params(axis="x", length=0, pad=1.2)
     for k, lab in enumerate(SHAPE_LAB):
-        bx.text(k * 2.9 + 0.56, -0.13, lab, transform=bx.get_xaxis_transform(), ha="center", va="top", fontsize=5.8, color=sv.INK, linespacing=1.0)
+        bx.text(k * 2.9 + 0.56, -0.215, lab, transform=bx.get_xaxis_transform(), ha="center", va="top", fontsize=6.8, color=sv.INK, linespacing=1.0)
     bx.set_ylabel("First CG request (s)", labelpad=1.5)
     bx.set_ylim(0, 62)
     bx.set_xlim(-0.7, 2 * 2.9 + 1.9)
     handles = [plt.Rectangle((0, 0), 1, 1, facecolor=c, edgecolor="white", linewidth=0.3) for c in COMP_COL + [OTHER_COL]]
-    bx.legend(handles, COMP_LAB + [OTHER_LAB], loc="upper left", frameon=False, ncol=2, fontsize=5.4, handletextpad=0.3, borderaxespad=0.0,
+    bx.legend(handles, COMP_LAB + [OTHER_LAB], loc="upper left", frameon=False, ncol=2, fontsize=6.5, handletextpad=0.3, borderaxespad=0.0,
               columnspacing=0.6, labelspacing=0.2, handlelength=0.9, bbox_to_anchor=(0.0, 1.03))
     sv.panel_label(bx, "(b)", x=-0.27)
-    fig.subplots_adjust(left=0.105, right=0.995, bottom=0.255, top=0.97, wspace=0.40)
+    fig.subplots_adjust(left=0.105, right=0.995, bottom=0.315, top=0.97, wspace=0.40)
     return fig, ax, bx
 
 

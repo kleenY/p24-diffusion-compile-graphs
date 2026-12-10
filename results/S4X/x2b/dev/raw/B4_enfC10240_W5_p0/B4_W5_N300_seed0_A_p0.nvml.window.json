@@ -1,0 +1,22 @@
+{
+ "n_samples": 1517,
+ "t0": 1795244191.2280858,
+ "t1": 1795244267.0695214,
+ "n_pre_samples": 40,
+ "baseline_used_mb": 377.2,
+ "peak_used_mb": 11099.6,
+ "peak_t_unix": 1795244200.255,
+ "peak_t_rel_s": 9.026914358139038,
+ "median_used_mb": 10485.6,
+ "p95_used_mb": 11049.6,
+ "min_used_mb": 377.2,
+ "first_used_mb": 377.2,
+ "last_used_mb": 377.2,
+ "duration_s": 75.79999995231628,
+ "achieved_hz": 20.000000012581456,
+ "max_gap_s": 0.05799984931945801,
+ "median_gap_s": 0.04999995231628418,
+ "per_pid_peak_mb": {
+  "2141216": 10716.0
+ }
+}

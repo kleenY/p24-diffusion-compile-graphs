@@ -1,0 +1,9 @@
+C,stream,arm,present,passed,R1,R2,R3,R4,nvml_peak_mb,limit_mb,uncap_nvml_peak_mb,acts,time_ratio,n_same_tier,n_same_tier_diff,n_tier_changed_all,n_hashed,num_ooms,num_alloc_retries,n_evict,n_rerecord,n_capture_failed,n_denied,reasons
+16384,W2,Ours,True,True,True,True,True,True,13429.6,17848,20335.6,True,0.9980957617209814,300,0,0,300,0,0,0,0,0,0,
+16384,W2,B4,True,True,True,True,True,True,13789.6,17848,21091.6,True,0.9972545964447421,300,0,0,300,0,0,0,0,0,171,
+16384,W5,Ours,True,True,True,True,True,True,13321.6,17848,20995.6,True,0.9990195888356014,300,0,0,300,0,0,0,0,0,0,
+16384,W5,B4,True,True,True,True,True,True,13131.6,17848,21051.6,True,0.9986350616087404,300,0,0,300,0,0,0,0,0,270,
+18432,W2,Ours,False,False,False,False,False,False,,,,,,,,,,,,,,,,capped or uncapped reference process missing (not run / skipped)
+18432,W2,B4,False,False,False,False,False,False,,,,,,,,,,,,,,,,capped or uncapped reference process missing (not run / skipped)
+18432,W5,Ours,False,False,False,False,False,False,,,,,,,,,,,,,,,,capped or uncapped reference process missing (not run / skipped)
+18432,W5,B4,False,False,False,False,False,False,,,,,,,,,,,,,,,,capped or uncapped reference process missing (not run / skipped)

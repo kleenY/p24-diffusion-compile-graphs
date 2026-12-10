@@ -1,0 +1,4 @@
+# Frozen decision of 2026-11-19, about 19:30 (basis: DEV_RECOMMENDATION.txt 32f8b6b69c514875 and dev_c_table.csv 9cfaa34f95cbd201; criteria card, sections 6 and 7, amendment 7)
+# By the literal rule the script selects C=14336; but at C=14336 the same-tier output hashes agree only for 34/36 requests (Ours) and 32/36 (B4), i.e. there are differences, whereas C=16384 and C=18432 both give 36/36, and the repeated uncapped control gives 36/36 (the differences are caused by the cap).
+# The confirmation criterion M3 requires same-tier hashes to be identical request by request, so the condition 'same-tier hashes on the development streams all identical' was added to the choice of C before any confirmation data existed, and the smallest C meeting all conditions, C=16384, is taken. The B_pool formula value 8841 is capped at the default tier 6565.1.
+C=16384 delta=1718 g=0.8 margin=0 B_pool=6565.1

@@ -1,0 +1,1 @@
+kind,arm,H,W,B,cfg,source,flag,n_proc,first_req_s,resid_s,fc_te_s,fc_unet_s,fc_vae_s,n_rounds,rebuild_wall_med_s,capture_s_med,rebuild_over_capture,rebuild_override_s,reserved_residual_med_mb,recovered_frac,n_fail_rounds

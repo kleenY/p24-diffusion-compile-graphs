@@ -1,0 +1,534 @@
+{
+ "C": 16384.0,
+ "delta": 1718.0,
+ "limit_mb": 18102.0,
+ "verdict": "FAILS",
+ "integrity": [],
+ "n_records": 36,
+ "cells": [
+  {
+   "stream": "W2",
+   "arm": "Ours",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18102.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    20423.6,
+    20423.6,
+    20423.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    16495.6,
+    16495.6,
+    16495.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 0,
+   "uncap_n_denied": 0,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 96,
+    "n_same_tier_equal": 96,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    63.440387182999984,
+    63.59330282500014,
+    63.58317211099984
+   ],
+   "uncap_service_s": [
+    63.35613464800008,
+    63.565316751999944,
+    63.44103068100003
+   ],
+   "time_ratio": 1.0022405283847695,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  },
+  {
+   "stream": "W2",
+   "arm": "B4",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18102.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    20947.6,
+    20947.6,
+    20947.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    16445.6,
+    16445.6,
+    16445.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 456,
+   "uncap_n_denied": 456,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 96,
+    "n_same_tier_equal": 96,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    63.4429613100001,
+    63.56840508200003,
+    63.54389428999957
+   ],
+   "uncap_service_s": [
+    63.28772206499991,
+    63.39310129799992,
+    63.64699128300026
+   ],
+   "time_ratio": 1.00237869719121,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  },
+  {
+   "stream": "W2",
+   "arm": "B1-AOT",
+   "judged": false,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18102.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    10667.6,
+    10667.6,
+    10667.6
+   ],
+   "uncap_not_ok": [],
+   "acts": false,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    10667.6,
+    10667.6,
+    10667.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 0,
+   "uncap_n_denied": 0,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 32,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 32,
+     "n_same_tier_equal": 32,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 96,
+    "n_same_tier_equal": 96,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    59.901956997999946,
+    59.8751013980002,
+    59.7597851190003
+   ],
+   "uncap_service_s": [
+    59.598973425000054,
+    59.995722226,
+    59.84760112799995
+   ],
+   "time_ratio": 1.0004595049673157,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS",
+   "role": "REPORT_ONLY (control: the cap does not act on it)"
+  },
+  {
+   "stream": "W5",
+   "arm": "Ours",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18102.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    20849.6,
+    20849.6,
+    20849.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    16553.6,
+    16117.6,
+    16553.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 0,
+   "uncap_n_denied": 0,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 37,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 37,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 37,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 111,
+    "n_same_tier_equal": 111,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    70.85787254900015,
+    70.90109215300004,
+    70.8936322300001
+   ],
+   "uncap_service_s": [
+    70.79536544899997,
+    70.95997908900017,
+    70.80196989099977
+   ],
+   "time_ratio": 1.0012946297841916,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS"
+  },
+  {
+   "stream": "W5",
+   "arm": "B4",
+   "judged": true,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18102.0,
+   "reasons": [
+    "M3 p0: 1 same-tier hash difference(s)",
+    "M3 p1: 1 same-tier hash difference(s)",
+    "M3 p2: 1 same-tier hash difference(s)"
+   ],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    22429.6,
+    22429.6,
+    22429.6
+   ],
+   "uncap_not_ok": [],
+   "acts": true,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    16579.6,
+    16579.6,
+    16579.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 735,
+   "uncap_n_denied": 735,
+   "M3": false,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "1 same-tier hash difference(s)",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 36,
+     "n_same_tier_diff": 1
+    },
+    {
+     "p": 1,
+     "state": "1 same-tier hash difference(s)",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 36,
+     "n_same_tier_diff": 1
+    },
+    {
+     "p": 2,
+     "state": "1 same-tier hash difference(s)",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 36,
+     "n_same_tier_diff": 1
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 111,
+    "n_same_tier_equal": 108,
+    "n_same_tier_diff": 3
+   },
+   "cap_service_s": [
+    71.03446765399997,
+    71.15016118100016,
+    71.10078264599997
+   ],
+   "uncap_service_s": [
+    70.99647611500018,
+    71.05628166999986,
+    71.16638011700024
+   ],
+   "time_ratio": 1.000626277859666,
+   "M4": true,
+   "definitive_fail": true,
+   "status": "FAIL"
+  },
+  {
+   "stream": "W5",
+   "arm": "B1-AOT",
+   "judged": false,
+   "missing": [],
+   "n_cap": 3,
+   "n_uncap": 3,
+   "limit_mb": 18102.0,
+   "reasons": [],
+   "tier_errors": [],
+   "uncap_peaks_mb": [
+    11069.6,
+    11069.6,
+    11069.6
+   ],
+   "uncap_not_ok": [],
+   "acts": false,
+   "acts_known": true,
+   "cap_peaks_mb": [
+    11069.6,
+    11069.6,
+    11069.6
+   ],
+   "M1": true,
+   "M2": true,
+   "n_crash": 0,
+   "n_crash_oom": 0,
+   "n_capture_failed": 0,
+   "n_denied": 0,
+   "uncap_n_denied": 0,
+   "M3": true,
+   "M3_pairs": [
+    {
+     "p": 0,
+     "state": "ok",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 37,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 1,
+     "state": "ok",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 37,
+     "n_same_tier_diff": 0
+    },
+    {
+     "p": 2,
+     "state": "ok",
+     "n_common": 37,
+     "n_tier_changed_all": 0,
+     "n_tier_changed_hashed": 0,
+     "n_same_tier": 37,
+     "n_same_tier_equal": 37,
+     "n_same_tier_diff": 0
+    }
+   ],
+   "m3_totals": {
+    "n_tier_changed_all": 0,
+    "n_tier_changed_hashed": 0,
+    "n_same_tier": 111,
+    "n_same_tier_equal": 111,
+    "n_same_tier_diff": 0
+   },
+   "cap_service_s": [
+    70.55402978500001,
+    70.70494009000004,
+    70.4658844229998
+   ],
+   "uncap_service_s": [
+    70.643185916,
+    70.73178870899983,
+    70.89126353399979
+   ],
+   "time_ratio": 0.9974868594836312,
+   "M4": true,
+   "definitive_fail": false,
+   "status": "PASS",
+   "role": "REPORT_ONLY (control: the cap does not act on it)"
+  }
+ ],
+ "failing_cells": [
+  "W5/B4"
+ ],
+ "incomplete_cells": [],
+ "not_acting_cells": [],
+ "no_power_arms": [],
+ "acts_unknown_arms": [],
+ "paper_sentence": null
+}

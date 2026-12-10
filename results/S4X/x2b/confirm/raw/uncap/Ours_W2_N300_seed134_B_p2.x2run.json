@@ -1,0 +1,20 @@
+{
+ "tag": "Ours_W2_N300_seed134_B_p2",
+ "rc": 0,
+ "t0": 1795264626.5418577,
+ "t1": 1795264700.5333579,
+ "command": "env -u PYTORCH_CUDA_ALLOC_CONF -u PYTORCH_ALLOC_CONF TORCHINDUCTOR_COMPILE_THREADS=8 P24_PINNED_FALLBACK=1 taskset -c 0-15 <P24_ENV>/bin/python -B -m scripts.serve_trace_S4X_X2 --hash-outputs --hash-all --trace <REPO>/results/S4X/x2b/confirm/workload/W2_N300_seed134_B.jsonl --policy Ours --cache-mode warm --warm-root <P24_CACHE>/warm_s4p_B --params-json <REPO>/results/S3/real_validation/params_ours_flat.json --out <REPO>/results/S4X/x2b/confirm/raw/uncap --proc-id 2 --exclusive --require-idle ",
+ "variant": {
+  "OOMLOG": "0",
+  "CAP_MB": "",
+  "POLICY": "Ours",
+  "FORCE_TIER": "",
+  "ALLOC_CONF": "",
+  "BUDGET_MB": "",
+  "TRACE": "<REPO>/results/S4X/x2b/confirm/workload/W2_N300_seed134_B.jsonl",
+  "HASH_ALL": "1",
+  "PROC": "2",
+  "LABEL": "Ours_uncap_W2_p2"
+ },
+ "meta_status": "ok"
+}
